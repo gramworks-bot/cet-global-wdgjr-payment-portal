@@ -297,6 +297,10 @@ body:not(.partner-view) .pview-banner{display:none}
 body.sum-fit .pp-note{font-size:.78rem;padding:7px 10px;margin-top:8px}
 
 /* Partner summary: only section 1, for a picture or a one-page PDF to send to the partner */
+/* Tiles always sit in one row on desktop, however many there are */
+@media (min-width:721px){ .tiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px} .tile{padding:16px 14px 18px} .tile .k{min-height:2.8em} .tile .v{font-size:1.4rem} .tile.gain .v,.tile.partner .v{font-size:1.5rem} }
+body.sum-fit .tiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+
 /* Copy area: the dotted frame shows what "Copy as image" and the one-page PDF capture (the logo and title are added on top) */
 .copy-area{position:relative;border:2px dashed var(--line-strong);border-radius:16px;padding:22px 16px 14px;transition:border-color .15s,background .15s}
 .copy-area::before{content:"Copy as image area \00b7  logo and title are added";position:absolute;top:-11px;left:16px;background:var(--bg);padding:0 8px;font-family:var(--font-display);font-weight:600;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}

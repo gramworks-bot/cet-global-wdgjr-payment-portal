@@ -295,6 +295,10 @@ tfoot tr.berow td{padding-top:0}
 .table-wrap.stack td.be-cell::before{display:none}
 td .be-row{display:block;padding:8px 12px;border:1px solid var(--ccp-line);border-radius:8px;background:var(--surface);color:var(--fg);font-size:.88rem;line-height:1.5}
 /* Client summary: only section 1 (story, tiles, payment table), for a screenshot or a one-page PDF */
+/* Tiles always sit in one row on desktop, however many there are */
+@media (min-width:721px){ .tiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px} .tile{padding:16px 14px 18px} .tile .k{min-height:5.6em} .tile .v{font-size:1.4rem} .tile.gain .v,.tile.partner .v{font-size:1.5rem} }
+body.sum-fit .tiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+
 /* Copy area: the dotted frame shows what "Copy as image" and the one-page PDF capture (the logo and title are added on top) */
 .copy-area{position:relative;border:2px dashed var(--line-strong);border-radius:16px;padding:22px 16px 14px;transition:border-color .15s,background .15s}
 .copy-area::before{content:"Copy as image area \00b7  logo and title are added";position:absolute;top:-11px;left:16px;background:var(--bg);padding:0 8px;font-family:var(--font-display);font-weight:600;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
@@ -695,8 +699,8 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
       return '<div class="tile net"><div class="k">Your final cost</div><div class="v">' + fmt(finalWith) + '</div><div class="s">Including GST, ' + after + '. ' + finalFmt(finalBefore) + ' before GST</div></div>';
     }
     var tiles = '<div class="tile"><div class="k">Total project cost</div><div class="v">' + fmt(c.tpc) + '</div><div class="s">Before GST</div></div>' +
-      '<div class="tile pp"><div class="k">Grant · paid by Programme Partner</div><div class="v">' + fmt(c.grant) + '</div><div class="s">' + (c.capped ? 'Capped at S$150,000 (' + pct(c.grantPct) + '), paid' : pct(c.grantPct) + ' of the project cost, paid') + ' directly to CET Global</div></div>' +
-      '<div class="tile you"><div class="k">Your share</div><div class="v">' + fmt(c.you) + '</div><div class="s">The remaining ' + pct(c.youPct) + ' of the project cost</div></div>' +
+      '<div class="tile pp"><div class="k">Total Grant · disbursed by Programme Partner</div><div class="v">' + fmt(c.grant) + '</div><div class="s">' + (c.capped ? 'Capped at S$150,000 (' + pct(c.grantPct) + '), paid' : pct(c.grantPct) + ' of the project cost, paid') + ' directly to CET Global</div></div>' +
+      '<div class="tile you"><div class="k">Your Out-Of-Pocket (OOP) share of Total Project Cost</div><div class="v">' + fmt(c.you) + '</div><div class="s">The remaining ' + pct(c.youPct) + ' of the project cost</div></div>' +
       '<div class="tile gst"><div class="k">GST · paid by you</div><div class="v">' + fmt(c.gst) + '</div><div class="s">9% on the full ' + fmt(c.tpc) + ', billed with your first payment</div></div>';
     if (sfecOn){
       var base = state.sfec === 'cur-m1' ? 'your first payment' : 'your share';
