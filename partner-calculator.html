@@ -133,6 +133,7 @@ body.partner-view .toolbar .left .hint-staff{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.84rem;cursor:pointer;color:var(--muted);font-variant-numeric:tabular-nums}
 .chip:hover{border-color:var(--line-strong);color:var(--fg)}
+.chip.sf{border-color:var(--sfec-line);color:var(--sfec-ink);background:var(--sfec-soft)}
 .inline-fields{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin-top:12px}
 .inline-fields label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-family:var(--font-display);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .inline-fields input[type="number"]{font:500 .95rem var(--font-body);color:var(--fg);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:6px 8px;width:5.5em;font-variant-numeric:tabular-nums}
@@ -296,6 +297,14 @@ body:not(.partner-view) .pview-banner{display:none}
 body.sum-fit .pp-note{font-size:.78rem;padding:7px 10px;margin-top:8px}
 
 /* Partner summary: only section 1, for a picture or a one-page PDF to send to the partner */
+/* Copy area: the dotted frame shows what "Copy as image" and the one-page PDF capture (the logo and title are added on top) */
+.copy-area{position:relative;border:2px dashed var(--line-strong);border-radius:16px;padding:22px 16px 14px;transition:border-color .15s,background .15s}
+.copy-area::before{content:"Copy as image area \00b7  logo and title are added";position:absolute;top:-11px;left:16px;background:var(--bg);padding:0 8px;font-family:var(--font-display);font-weight:600;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+body.copy-hint .copy-area{border-color:var(--you);background:color-mix(in srgb,var(--you-soft) 35%,transparent)}
+body.copy-hint .copy-area::before{color:var(--you-ink)}
+body.sum-fit .copy-area{border:0!important;padding:0;background:none!important;transition:none}
+body.sum-fit .copy-area::before{display:none}
+@media print{ .copy-area{border:0;padding:0;background:none} .copy-area::before{display:none} }
 .btn-s[aria-pressed="true"]{background:var(--pp);color:var(--pp-on);border-color:var(--pp)}
 .sum-meta{display:none;color:var(--muted);font-size:.86rem;margin-top:14px}
 .carried{margin:0 0 18px;border:1px solid var(--pp-line);background:var(--pp-soft);color:var(--pp-ink);border-radius:10px;padding:8px 14px;font-size:.9rem}
@@ -377,6 +386,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
       <div class="chips" id="chips">
         <button type="button" class="chip" data-v="15000">15,000</button>
         <button type="button" class="chip" data-v="30000">30,000</button>
+        <button type="button" class="chip sf" data-v="37500" title="An SME client's 30% share is S$11,250, so 90% of it uses the full S$10,000 SFEC. Also selects Enhanced SFEC.">37,500 · full SFEC</button>
         <button type="button" class="chip" data-v="50000">50,000</button>
         <button type="button" class="chip" data-v="75000">75,000</button>
         <button type="button" class="chip" data-v="100000">100,000</button>
@@ -455,6 +465,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
   </section>
 
   <section class="part" aria-labelledby="h1p">
+    <div class="copy-area">
     <h2 id="h1p"><span class="n">1</span>What the partner receives</h2>
     <p class="story" id="story"></p>
     <div class="tiles" id="tiles"></div>
@@ -468,6 +479,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
     <p class="footnote" id="foot1"></p>
     <div class="pp-note" id="ppNote"></div>
     <p class="sum-meta" id="sumMeta"></p>
+    </div>
     <div class="callout" id="warn" hidden></div>
   </section>
 
@@ -827,7 +839,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
     $('customShare').addEventListener('input', function(){ state.custom = parseFloat(this.value)||0; render(); });
     $('sum').addEventListener('input', function(){ state.sum = parseMoney(this.value); render(); });
     $('sum').addEventListener('blur', function(){ this.value = state.sum.toLocaleString('en-SG'); });
-    document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ state.sum = parseFloat(this.dataset.v); $('sum').value = state.sum.toLocaleString('en-SG'); render(); }); });
+    document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ state.sum = parseFloat(this.dataset.v); if (this.classList.contains('sf')){ state.sfec = 'enh'; if (state.sfecBal < 10000) state.sfecBal = 10000; syncControls(); } else $('sum').value = state.sum.toLocaleString('en-SG'); render(); }); });
     $('segSme').addEventListener('click', function(){ state.sme = true; syncControls(); render(); });
     $('segNon').addEventListener('click', function(){ state.sme = false; syncControls(); render(); });
     document.querySelectorAll('[data-sched]').forEach(function(b){ b.addEventListener('click', function(){ state.sched = this.dataset.sched; syncControls(); render(); }); });
@@ -894,6 +906,8 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
           .then(function(b){ leaveFit(was); return b; }, function(e){ leaveFit(was); throw e; });
       });
     }
+    ['mouseenter','focus'].forEach(function(ev){ $('imgBtn').addEventListener(ev, function(){ document.body.classList.add('copy-hint'); }); });
+    ['mouseleave','blur'].forEach(function(ev){ $('imgBtn').addEventListener(ev, function(){ document.body.classList.remove('copy-hint'); }); });
     $('imgBtn').addEventListener('click', function(){
       var b = this, label = 'Copy as image';
       function done(t){ b.textContent = t; b.disabled = false; setTimeout(function(){ b.textContent = label; }, 2600); }

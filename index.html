@@ -295,6 +295,14 @@ tfoot tr.berow td{padding-top:0}
 .table-wrap.stack td.be-cell::before{display:none}
 td .be-row{display:block;padding:8px 12px;border:1px solid var(--ccp-line);border-radius:8px;background:var(--surface);color:var(--fg);font-size:.88rem;line-height:1.5}
 /* Client summary: only section 1 (story, tiles, payment table), for a screenshot or a one-page PDF */
+/* Copy area: the dotted frame shows what "Copy as image" and the one-page PDF capture (the logo and title are added on top) */
+.copy-area{position:relative;border:2px dashed var(--line-strong);border-radius:16px;padding:22px 16px 14px;transition:border-color .15s,background .15s}
+.copy-area::before{content:"Copy as image area \00b7  logo and title are added";position:absolute;top:-11px;left:16px;background:var(--bg);padding:0 8px;font-family:var(--font-display);font-weight:600;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+body.copy-hint .copy-area{border-color:var(--you);background:color-mix(in srgb,var(--you-soft) 35%,transparent)}
+body.copy-hint .copy-area::before{color:var(--you-ink)}
+body.sum-fit .copy-area{border:0!important;padding:0;background:none!important;transition:none}
+body.sum-fit .copy-area::before{display:none}
+@media print{ .copy-area{border:0;padding:0;background:none} .copy-area::before{display:none} }
 .btn-s[aria-pressed="true"]{background:var(--pp);color:var(--pp-on);border-color:var(--pp)}
 .sum-meta{display:none;color:var(--muted);font-size:.86rem;margin-top:14px}
 body.summary .lede,body.summary .setup-head,body.summary .controls,body.summary .jump,body.summary .tile.ccp,body.summary section[aria-labelledby="h2p"],body.summary .sources{display:none!important}
@@ -413,6 +421,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
   <nav class="jump" aria-label="On this page"><a href="#h1p">1 · How your funding works</a><a href="#ccp">Career Conversion Programmes</a><a href="#h2p">2 · Good to know</a></nav>
 
   <section class="part" aria-labelledby="h1p">
+    <div class="copy-area">
     <h2 id="h1p"><span class="n">1</span>How your funding works</h2>
     <p class="story" id="story"></p>
     <div class="tiles" id="tiles"></div>
@@ -426,6 +435,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     <p class="footnote">All amounts in Singapore dollars. Figures are estimates. The grant and SFEC are subject to eligibility and to approval by the Programme Partner and SWDA; neither is guaranteed. GST is 9% on the full project cost and is not covered by the grant or by SFEC.</p>
 
     <p class="sum-meta" id="sumMeta"></p>
+    </div>
 
     <div class="tile ccp" id="ccp" aria-label="Career Conversion Programmes">
       <div>
@@ -944,6 +954,8 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     });
   }
   function fileName(){ return 'WDG(JR+) funding summary' + (state.client ? ' - ' + state.client.replace(/[\\/:*?"<>|]/g, '') : '') + '.png'; }
+    ['mouseenter','focus'].forEach(function(ev){ $('imgBtn').addEventListener(ev, function(){ document.body.classList.add('copy-hint'); }); });
+    ['mouseleave','blur'].forEach(function(ev){ $('imgBtn').addEventListener(ev, function(){ document.body.classList.remove('copy-hint'); }); });
   $('imgBtn').addEventListener('click', function(){
     var b = this, label = 'Copy as image';
     function done(t){ b.textContent = t; b.disabled = false; setTimeout(function(){ b.textContent = label; }, 2600); }
