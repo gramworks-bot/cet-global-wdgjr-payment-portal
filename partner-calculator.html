@@ -296,6 +296,8 @@ body:not(.partner-view) .pview-banner{display:none}
 .pp-note b{color:var(--pp-ink)}
 body.sum-fit .pp-note{font-size:.78rem;padding:7px 10px;margin-top:8px}
 
+.story .ln{display:block}
+
 /* Partner summary: only section 1, for a picture or a one-page PDF to send to the partner */
 /* Tiles always sit in one row on desktop, however many there are */
 @media (min-width:721px){ .tiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px} .tile{padding:16px 14px 18px} .tile .k{min-height:2.8em} .tile .v{font-size:1.4rem} .tile.gain .v,.tile.partner .v{font-size:1.5rem} }
@@ -666,13 +668,26 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
 
     // story
     var who = state.client ? esc(state.client) + (state.sme ? ' (SME)' : ' (non-SME)') : (state.sme ? 'an SME client' : 'a non-SME client');
-    var story = rec.enh
-      ? 'On a <strong>' + fmt(rec.sum) + '</strong> project for ' + who + ' using <strong>Enhanced SFEC</strong>, CET Global receives the project sum in <strong>' + rec.steps.length + ' payments</strong>: <strong>' + fmt(rec.clientNet) + '</strong> from the client (its ' + fmt(rec.client) + ' share less its ' + fmt(rec.off) + ' SFEC offset) and <strong>' + fmt(rec.ppTotal) + '</strong> from the Programme Partner (the ' + fmt(rec.grant) + ' grant plus the client’s SFEC) in one amount after the completion report is approved. '
-      : 'On a <strong>' + fmt(rec.sum) + '</strong> project for ' + who + ', CET Global receives the project sum in <strong>' + rec.steps.length + ' payments</strong>: <strong>' + fmt(rec.client) + '</strong> from the client and <strong>' + fmt(rec.grant) + '</strong> from the grant. ';
-    if (isFixed()) story += '<strong>' + esc(nm) + '</strong>’s effort is a fixed <strong>' + fmt(ps) + '</strong> (' + shareLabel + ' of the project sum) and CET Global’s own effort is <strong>' + fmt(cs) + '</strong>. Each amount received is split in that proportion, so ' + esc(nm) + ' is paid in <strong>' + nPay + (nPay===1?' payment':' payments') + '</strong>, each within ' + state.days + ' days of CET Global receiving the money that triggers it, and reaches its full ' + fmt(ps) + ' with the final grant, while CET Global retains its ' + fmt(cs) + ' across the same payments. ';
-    else if (covered) story += '<strong>' + esc(nm) + '</strong> receives <strong>' + fmt(ps) + '</strong> (' + shareLabel + ' of the project sum) in <strong>' + nPay + (nPay===1?' payment':' payments') + '</strong>, each within ' + state.days + ' days of CET Global receiving the money that triggers it, and CET Global keeps <strong>' + fmt(cs) + '</strong>. ';
-    else story += '<strong>' + esc(nm) + '</strong> is due <strong>' + fmt(ps) + '</strong> (' + shareLabel + ' of the project sum). ';
-    story += 'GST of ' + fmt(rec.gst) + ' is billed to the client with its first invoice and is not shared.';
+    var L = [], payN = '<strong>' + nPay + (nPay===1?' payment':' payments') + '</strong>';
+    L.push('On a <strong>' + fmt(rec.sum) + '</strong> project for ' + who + (rec.enh ? ' using <strong>Enhanced SFEC</strong>' : '') + ', CET Global receives the project sum in <strong>' + rec.steps.length + ' payments</strong>.');
+    if (rec.enh){
+      L.push('<strong>' + fmt(rec.clientNet) + '</strong> comes from the client (its ' + fmt(rec.client) + ' share less its ' + fmt(rec.off) + ' SFEC offset).');
+      L.push('<strong>' + fmt(rec.ppTotal) + '</strong> comes from the Programme Partner (the ' + fmt(rec.grant) + ' grant plus the client\u2019s SFEC) in one amount after the completion report is approved.');
+    } else {
+      L.push('<strong>' + fmt(rec.client) + '</strong> comes from the client.');
+      L.push('<strong>' + fmt(rec.grant) + '</strong> comes from the grant, disbursed by the Programme Partner in two parts (30%, then 70%).');
+    }
+    if (isFixed()){
+      L.push('<strong>' + esc(nm) + '</strong>\u2019s effort is a fixed <strong>' + fmt(ps) + '</strong> (' + shareLabel + ' of the project sum) and CET Global\u2019s own effort is <strong>' + fmt(cs) + '</strong>.');
+      L.push('Each amount received is split in that proportion, so ' + (state.name.trim() ? esc(nm) : 'the partner') + ' is paid in ' + payN + ', each within ' + state.days + ' days of CET Global receiving the money that triggers it, and reaches its full ' + fmt(ps) + ' with the final grant.');
+    } else if (covered){
+      L.push('<strong>' + esc(nm) + '</strong> receives <strong>' + fmt(ps) + '</strong> (' + shareLabel + ' of the project sum) in ' + payN + ', each within ' + state.days + ' days of CET Global receiving the money that triggers it.');
+      L.push('<span class="staff-only">CET Global keeps <strong>' + fmt(cs) + '</strong>.</span>');
+    } else {
+      L.push('<strong>' + esc(nm) + '</strong> is due <strong>' + fmt(ps) + '</strong> (' + shareLabel + ' of the project sum).');
+    }
+    L.push('GST of ' + fmt(rec.gst) + ' is billed to the client with its first invoice and is not shared.');
+    var story = L.map(function(x){ return x.indexOf('<span class="staff-only">') === 0 ? x.replace('<span class="staff-only">', '<span class="ln staff-only">') : '<span class="ln">' + x + '</span>'; }).join('');
     $('story').innerHTML = story;
 
     // tiles
