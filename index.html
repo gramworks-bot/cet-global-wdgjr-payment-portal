@@ -726,7 +726,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
       var p = c.pays[i], st = STAGE[p.key];
       tGross = r2(tGross + p.gross); tOff = r2(tOff + p.off); tNet = r2(tNet + p.net); tGst = r2(tGst + p.gst);
       html += '<tr>' +
-        '<td class="pname" data-label="Payment">' + esc(st.name) + '<small>' + esc(st.sub) + ' · ' + pct(p.pct*100) + ' of your share</small></td>' +
+        '<td class="pname" data-label="Payment">' + esc(st.name) + '<small>' + esc(st.sub) + ' · ' + pct(p.pct*100) + ' of your OOP share</small></td>' +
         '<td class="when" data-label="When it is due">' + esc(st.when) + '</td>' +
         '<td class="n you" data-label="Your share before GST">' + fmt(p.gross) + '</td>';
       if (c.enh){
