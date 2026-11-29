@@ -222,6 +222,9 @@ tfoot tr:last-child td,tfoot tr:last-child th{border-bottom:0}
 .sources p + p{margin-top:6px}
 .sources a{color:var(--pp-ink)}
 
+td.pt small.pgl{display:block;font-family:var(--font-body);font-weight:500;font-size:.78rem;color:inherit;opacity:.8;margin-top:3px;white-space:nowrap}
+tfoot td.pt small.pgl{white-space:normal}
+body.sum-fit td.pt small.pgl{font-size:.7rem}
 /* Stacked table on narrow screens */
 .table-wrap.stack table,.table-wrap.stack tbody,.table-wrap.stack tfoot,.table-wrap.stack tr,.table-wrap.stack td,.table-wrap.stack th{display:block;width:100%}
 .table-wrap.stack thead{display:none}
@@ -704,7 +707,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
 
     // table
     var pv = state.pview;
-    var head = '<th>Payment</th><th>What happens</th><th class="n">CET Global receives</th><th class="n pt">' + esc(nm) + ' receives</th>' + (state.pgst ? '<th class="n pt">GST on partner’s invoice</th>' : '') + '<th>Paid by</th><th class="n pt">Running total</th>' + (pv ? '' : '<th class="n cg staff-only">CET Global cash position</th>');
+    var head = '<th>Payment</th><th>What happens</th><th class="n">CET Global receives</th><th class="n pt">' + esc(nm) + ' receives</th>' + '<th>Paid by</th><th class="n pt">Running total</th>' + (pv ? '' : '<th class="n cg staff-only">CET Global cash position</th>');
     $('head').innerHTML = head;
     var rows = '', cum = 0, anyNeg = false, cumPaid = 0;
     rec.steps.forEach(function(s, i){
@@ -720,15 +723,14 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
       rows += '<tr>' +
         '<td class="pname" data-label="Payment">' + (i+1) + '<small>' + esc(w.when) + '</small></td>' +
         '<td class="what" data-label="What happens">' + w.what + '<small>' + esc(sub) + '</small></td>' + recv +
-        '<td class="n pt' + (p > s.amt + 0.004 ? ' neg' : '') + '" data-label="' + esc(nm) + ' receives">' + (covered ? (p > 0.004 ? fmt(p) : '—') : '—') + '</td>' +
-        (state.pgst ? '<td class="n pt" data-label="GST on partner invoice">' + (covered && p > 0.004 ? fmt(r2(p*GST_RATE)) : '—') + '</td>' : '') +
+        '<td class="n pt' + (p > s.amt + 0.004 ? ' neg' : '') + '" data-label="' + esc(nm) + ' receives">' + (covered ? (p > 0.004 ? fmt(p) : '—') : '—') + (state.pgst && covered && p > 0.004 ? '<small class="pgl">+ ' + fmt(r2(p*GST_RATE)) + ' GST</small>' : '') + '</td>' +
         '<td class="by" data-label="Paid by">' + esc(by) + '</td>' +
         '<td class="n pt" data-label="Running total to partner">' + (covered ? fmt(cumPaid) : '—') + '</td>' +
         (pv ? '' : '<td class="n cg staff-only' + (pos < -0.004 ? ' neg' : '') + '" data-label="CET Global cash position">' + (covered ? sfmt(pos) : '—') + '</td>');
       rows += '</tr>';
     });
     $('rows').innerHTML = rows;
-    $('foot').innerHTML = '<tr><th data-label="">Total</th><th></th><td class="n" data-label="CET Global receives">' + fmt(rec.sum) + '<br><small style="font-weight:400;color:var(--muted)">+ ' + fmt(rec.gst) + ' GST from the client</small></td><td class="n pt" data-label="' + esc(nm) + ' receives">' + (covered ? fmt(ps) : '—') + '</td>' + (state.pgst ? '<td class="n pt" data-label="GST on partner invoice">' + (covered ? fmt(r2(ps*GST_RATE)) : '—') + '</td>' : '') + '<td></td><td class="n pt" data-label="Running total">' + (covered ? fmt(ps) : '—') + '</td>' + (pv ? '' : '<td class="n cg staff-only" data-label="CET Global keeps">' + fmt(cs) + '<br><small style="font-weight:400;color:var(--muted)">CET Global keeps</small></td>') + '</tr>';
+    $('foot').innerHTML = '<tr><th data-label="">Total</th><th></th><td class="n" data-label="CET Global receives">' + fmt(rec.sum) + '<br><small style="font-weight:400;color:var(--muted)">+ ' + fmt(rec.gst) + ' GST from the client</small></td><td class="n pt" data-label="' + esc(nm) + ' receives">' + (covered ? fmt(ps) : '—') + (state.pgst && covered ? '<small class="pgl">+ ' + fmt(r2(ps*GST_RATE)) + ' GST on its invoices</small>' : '') + '</td>' + '<td></td><td class="n pt" data-label="Running total">' + (covered ? fmt(ps) : '—') + '</td>' + (pv ? '' : '<td class="n cg staff-only" data-label="CET Global keeps">' + fmt(cs) + '<br><small style="font-weight:400;color:var(--muted)">CET Global keeps</small></td>') + '</tr>';
 
     $('foot1').textContent = (isFixed() ? nm + '’s amount is fixed at its quoted effort of ' + fmt(ps) + '; CET Global’s effort of ' + fmt(cs) + ' is the balance of the ' + fmt(rec.sum) + ' project sum before GST. Every amount received is split ' + shareLabel + ' / ' + pct(100 - share*100) + ', so ' + nm + ' is paid regularly as the money comes in and CET Global retains its effort fee in the same way. ' : (covered ? nm + '’s share is ' + shareLabel + ' of the project sum before GST, paid out ' + METHODS[state.method].sub + '. ' : '')) + 'Each payout is made within ' + state.days + ' days of CET Global receiving cleared funds, against ' + nm + '’s invoice' + (state.pgst ? ' (plus 9% GST, as ' + nm + ' is GST-registered)' : '') + '. No payout is due on money CET Global has not received. The final payout follows the Programme Partner’s acceptance of the completion report and all mandatory documents.' + (rec.enh ? ' With Enhanced SFEC the client’s ' + fmt(rec.off) + ' SFEC offset is deducted from its payments and the Programme Partner pays the grant and the SFEC to CET Global in one amount at completion; there is no Milestone 1 payment, so a larger part of ' + nm + '’s share arrives with the final payment.' : '');
 
