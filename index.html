@@ -682,11 +682,11 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     // story
     var story = 'The project costs <strong>' + fmt(c.tpc) + '</strong> before GST. A WDG(JR+) grant covers <strong>' +
       (c.capped ? fmt(c.grant) + '</strong> of this (the maximum grant, ' + pct(c.grantPct) + ')' : pct(c.grantPct) + '</strong> of this') +
-      ', paid by the Programme Partner (SBF or SNEF) directly to CET Global. <strong>' + who + '</strong> ' + pays + ' the remaining <strong>' + fmt(c.you) + '</strong>, plus GST on the full project cost.';
-    if (c.enh) story += ' Your SkillsFuture Enterprise Credit covers <strong>' + fmt(c.off) + '</strong> of your OOP share up front, so you pay <strong>' + fmt(c.netCost) + '</strong> in total, including GST.';
-    else if (state.sfec === 'cur-full') story += ' After the project closes, your SkillsFuture Enterprise Credit refunds <strong>' + fmt(c.off) + '</strong> of your OOP share, so your final cost is <strong>' + fmt(c.netCost) + '</strong> including GST.';
-    else if (state.sfec === 'cur-m1') story += ' After Milestone 1 is approved, your SkillsFuture Enterprise Credit refunds <strong>' + fmt(c.off) + '</strong> of your first payment, so your final cost is <strong>' + fmt(c.netCost) + '</strong> including GST.';
-    else story += ' Including GST, your total cost is <strong>' + fmt(c.payTotal) + '</strong>.';
+      ', paid by the Programme Partner (SBF or SNEF) directly to CET Global.<br><strong>' + who + '</strong> ' + pays + ' the remaining <strong>' + fmt(c.you) + '</strong> as Out-Of-Pocket (OOP) share of Total Project Cost.<br>';
+    if (c.enh) story += 'Your SkillsFuture Enterprise Credit covers <strong>' + fmt(c.off) + '</strong> of your OOP share up front, so you pay <strong>' + fmt(c.netCost) + '</strong> in total, including GST.';
+    else if (state.sfec === 'cur-full') story += 'After the project closes, your SkillsFuture Enterprise Credit refunds <strong>' + fmt(c.off) + '</strong> of your OOP share, so your final cost is <strong>' + fmt(c.netCost) + '</strong> including GST.';
+    else if (state.sfec === 'cur-m1') story += 'After Milestone 1 is approved, your SkillsFuture Enterprise Credit refunds <strong>' + fmt(c.off) + '</strong> of your first payment, so your final cost is <strong>' + fmt(c.netCost) + '</strong> including GST.';
+    else story += 'Including GST, your total cost is <strong>' + fmt(c.payTotal) + '</strong>.';
     if (ccp.total > 0){
       var names = ccp.modes.filter(function(m){ return m.on; }).map(function(m){ return CCP_NAME[m.key]; }).join(' and ');
       story += ' Add CCP salary support of <strong>' + fmt(ccp.total) + '</strong> (' + names + ') and ' + (finalWith < -0.004 ? 'you come out ahead by <span class="gain-text">' + fmt(-finalWith) + '</span> overall.' : 'your final cost falls to <strong>' + fmt(finalWith) + '</strong> including GST.');
