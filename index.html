@@ -680,17 +680,22 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     setText('schedHint', c.enh ? 'With Enhanced SFEC the Programme Partner pays the whole grant, plus your SFEC, in one amount once it accepts the completed project report.' : 'Whichever schedule applies to you, the Programme Partner pays the grant in two parts: 30% at Milestone 1 and 70% at the Final Milestone.');
 
     // story
-    var story = 'The project costs <strong>' + fmt(c.tpc) + '</strong> before GST. A WDG(JR+) grant covers <strong>' +
-      (c.capped ? fmt(c.grant) + '</strong> of this (the maximum grant, ' + pct(c.grantPct) + ')' : pct(c.grantPct) + '</strong> of this') +
-      ', paid by the Programme Partner (SBF or SNEF) directly to CET Global.<br><strong>' + who + '</strong> ' + pays + ' the remaining <strong>' + fmt(c.you) + '</strong> as Out-Of-Pocket (OOP) share of Total Project Cost.<br>';
-    if (c.enh) story += 'Your SkillsFuture Enterprise Credit covers <strong>' + fmt(c.off) + '</strong> of your OOP share up front, so you pay <strong>' + fmt(c.netCost) + '</strong> in total, including GST.';
-    else if (state.sfec === 'cur-full') story += 'After the project closes, your SkillsFuture Enterprise Credit refunds <strong>' + fmt(c.off) + '</strong> of your OOP share, so your final cost is <strong>' + fmt(c.netCost) + '</strong> including GST.';
-    else if (state.sfec === 'cur-m1') story += 'After Milestone 1 is approved, your SkillsFuture Enterprise Credit refunds <strong>' + fmt(c.off) + '</strong> of your first payment, so your final cost is <strong>' + fmt(c.netCost) + '</strong> including GST.';
-    else story += 'Including GST, your total cost is <strong>' + fmt(c.payTotal) + '</strong>.';
+    var lines = [];
+    lines.push('The total project costs <strong>' + fmt(c.tpc) + '</strong> before GST.');
+    lines.push((c.capped
+        ? 'A WDG(JR+) grant for ' + (state.sme ? 'SME' : 'Non-SME') + ' of <strong>' + fmt(c.grant) + '</strong> (the maximum grant, ' + pct(c.grantPct) + ' of the project cost)'
+        : 'A <strong>' + pct(c.grantPct) + '</strong> WDG(JR+) grant for ' + (state.sme ? 'SME' : 'Non-SME') + ' of <strong>' + fmt(c.grant) + '</strong>') +
+      ' is disbursed by the Programme Partner (SBF or SNEF) directly to CET Global.');
+    lines.push('<strong>' + who + '</strong> ' + pays + ' the remaining <strong>' + fmt(c.you) + '</strong> as Out-Of-Pocket (OOP) share of Total Project Cost.');
+    lines.push('Including GST, your total OOP cost is <strong>' + fmt(c.payTotal + (c.enh ? c.off : 0)) + '</strong>.');
+    if (c.enh) lines.push('Your SkillsFuture Enterprise Credit covers <strong>' + fmt(c.off) + '</strong> of your OOP share up front, so you pay <strong>' + fmt(c.netCost) + '</strong> in total, including GST.');
+    else if (state.sfec === 'cur-full') lines.push('After the project closes, your SkillsFuture Enterprise Credit refunds <strong>' + fmt(c.off) + '</strong> of your OOP share, so your final cost is <strong>' + fmt(c.netCost) + '</strong> including GST.');
+    else if (state.sfec === 'cur-m1') lines.push('After Milestone 1 is approved, your SkillsFuture Enterprise Credit refunds <strong>' + fmt(c.off) + '</strong> of your first payment, so your final cost is <strong>' + fmt(c.netCost) + '</strong> including GST.');
     if (ccp.total > 0){
       var names = ccp.modes.filter(function(m){ return m.on; }).map(function(m){ return CCP_NAME[m.key]; }).join(' and ');
-      story += ' Add CCP salary support of <strong>' + fmt(ccp.total) + '</strong> (' + names + ') and ' + (finalWith < -0.004 ? 'you come out ahead by <span class="gain-text">' + fmt(-finalWith) + '</span> overall.' : 'your final cost falls to <strong>' + fmt(finalWith) + '</strong> including GST.');
+      lines.push('Add CCP salary support of <strong>' + fmt(ccp.total) + '</strong> (' + names + ') and ' + (finalWith < -0.004 ? 'you come out ahead by <span class="gain-text">' + fmt(-finalWith) + '</span> overall.' : 'your final cost falls to <strong>' + fmt(finalWith) + '</strong> including GST.'));
     }
+    var story = lines.join('<br>');
     $('story').innerHTML = story;
 
     // tiles
