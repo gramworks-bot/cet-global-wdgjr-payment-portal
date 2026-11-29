@@ -703,7 +703,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
 
     // tiles
     function finalTile(after){
-      if (finalWith < -0.004) return '<div class="tile gain"><div class="k">Your net benefit \u00b7 in your favour</div><div class="v">' + fmt(-finalWith) + '</div><div class="s">You come out ahead ' + after + ', including GST. ' + fmt(-finalBefore) + ' before GST</div></div>';
+      if (finalWith < -0.004) return '<div class="tile gain"><div class="k">Your net benefit \u00b7 in your favour</div><div class="v">' + fmt(-finalWith) + '</div><div class="s">After adding CCP salary support of ' + fmt(ccp.total) + ' (' + ccp.modes.filter(function(m){ return m.on; }).map(function(m){ return CCP_NAME[m.key]; }).join(' and ') + '), you come out ahead, including GST</div></div>';
       return '<div class="tile net"><div class="k">Your final cost</div><div class="v">' + fmt(finalWith) + '</div><div class="s">Including GST, ' + after + '. ' + finalFmt(finalBefore) + ' before GST</div></div>';
     }
     var tiles = '<div class="tile"><div class="k">Total project cost</div><div class="v">' + fmt(c.tpc) + '</div><div class="s">Before GST</div></div>' +
@@ -713,7 +713,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     if (sfecOn){
       var base = state.sfec === 'cur-m1' ? 'your first payment' : 'your OOP share';
       tiles += '<div class="tile sfec"><div class="k">' + (c.enh ? 'SFEC offset · up front' : 'SFEC refund · legacy') + '</div><div class="v">' + neg(c.off) + '</div><div class="s">' +
-        (c.limited ? 'Your remaining balance, less than 90% of ' + base : '90% of ' + base) + (c.enh ? ', deducted before you pay' : ', refunded to your company') + '</div></div>' +
+        (c.limited ? 'Your remaining balance, less than 90% of ' + base : '90% of ' + base) + (c.enh ? ', deducted before you pay' : ', refunded to your company') + '<span class="incl">' + (c.enh ? 'So you pay <b>' + fmt(c.netCost) + '</b> in total, including GST' : 'So your final cost is <b>' + fmt(c.netCost) + '</b>, including GST') + '</span></div></div>' +
         finalTile(ccp.total > 0 ? 'after SFEC and CCP support' : (c.enh ? 'after the SFEC offset' : 'after the SFEC refund'));
     } else if (ccp.total > 0){
       tiles += finalTile('after CCP support');
