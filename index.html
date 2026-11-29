@@ -418,7 +418,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
         <div class="money small"><span class="cur">S$</span><input id="sfecBal" type="text" inputmode="decimal" value="10,000" autocomplete="off" spellcheck="false"></div>
       </div>
       <div class="legacy-note" id="legacyNote" hidden>Legacy option, kept to illustrate existing projects. From 1 Dec 2026 new projects use Enhanced SFEC: the SFEC amount is deducted from what you pay and is never collected first and refunded later.</div>
-      <p class="hint">SFEC covers up to 90% of your share, up to your balance. It never covers GST and is subject to eligibility and approval.</p>
+      <p class="hint">SFEC covers up to 90% of your OOP share, up to your balance. It never covers GST and is subject to eligibility and approval.</p>
     </div>
   </section>
 
@@ -506,14 +506,14 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
       </div>
       <div class="card">
         <h3>How the grant is paid</h3>
-        <p>The grant never passes through your hands. The Programme Partner (SBF or SNEF) pays it directly to CET Global, so you pay only your share, plus GST, and there is no grant claim for you to file. Each grant payment is released only after the Partner has checked and approved the deliverables of that milestone.</p>
+        <p>The grant never passes through your hands. The Programme Partner (SBF or SNEF) pays it directly to CET Global, so you pay only your OOP share, plus GST, and there is no grant claim for you to file. Each grant payment is released only after the Partner has checked and approved the deliverables of that milestone.</p>
       </div>
       <div class="card">
         <h3>How SWDA defines the two milestones</h3>
         <table class="mini">
           <tr><th></th><th>Milestone 1 · 30% of project cost</th><th>Final Milestone · 70% of project cost</th></tr>
           <tr><td>Documentation</td><td>Detailed project plan, submitted after project approval</td><td>Completed project report and supporting documents (testimonial, photographs, surveys)</td></tr>
-          <tr><td>Your share</td><td>SME 30% · Non-SME 50% of Milestone 1</td><td>SME 30% · Non-SME 50% of Final Milestone</td></tr>
+          <tr><td>Your OOP share</td><td>SME 30% · Non-SME 50% of Milestone 1</td><td>SME 30% · Non-SME 50% of Final Milestone</td></tr>
           <tr><td>Grant</td><td>SME 70% · Non-SME 50% of Milestone 1</td><td>SME 70% · Non-SME 50% of Final Milestone</td></tr>
         </table>
       </div>
@@ -524,9 +524,9 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
       </div>
       <div class="card sfec">
         <h3>SkillsFuture Enterprise Credit (SFEC) in brief</h3>
-        <p><b>Enhanced SFEC, from 1 Dec 2026:</b> eligible companies receive a fresh S$10,000 credit in an online wallet (complete a short workforce questionnaire to unlock it). It offsets up to 90% of your share: you pay only the amount left after the grant and the SFEC, and the Programme Partner pays the grant plus your SFEC to CET Global once it accepts the completed project report. Credits are applied all-or-nothing up to your balance and expire on 30 Nov 2029.</p>
+        <p><b>Enhanced SFEC, from 1 Dec 2026:</b> eligible companies receive a fresh S$10,000 credit in an online wallet (complete a short workforce questionnaire to unlock it). It offsets up to 90% of your OOP share: you pay only the amount left after the grant and the SFEC, and the Programme Partner pays the grant plus your SFEC to CET Global once it accepts the completed project report. Credits are applied all-or-nothing up to your balance and expire on 30 Nov 2029.</p>
         <p><b>Without SFEC:</b> the grant is still paid in two parts, 30% at Milestone 1 and 70% at the Final Milestone.</p>
-        <p><b>Legacy, current SFEC until 30 Nov 2026:</b> a refund, one claim per project, for projects already under way. 90% of your whole share if the project is completed and approved on the portal at least a week before 30 Nov 2026; otherwise 90% of your first payment only.</p>
+        <p><b>Legacy, current SFEC until 30 Nov 2026:</b> a refund, one claim per project, for projects already under way. 90% of your whole OOP share if the project is completed and approved on the portal at least a week before 30 Nov 2026; otherwise 90% of your first payment only.</p>
       </div>
       <div class="card alert">
         <h3>SFEC rules from 1 Dec 2026</h3>
@@ -544,11 +544,11 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
       </div>
       <div class="card">
         <h3>If the scope changes</h3>
-        <p>If the approved project cost goes up or down after Milestone 1, the grant, your share and any SFEC amount are re-worked pro-rata on the revised cost and the difference is settled at the Final Milestone. Excess SFEC goes back to your wallet.</p>
+        <p>If the approved project cost goes up or down after Milestone 1, the grant, your OOP share and any SFEC amount are re-worked pro-rata on the revised cost and the difference is settled at the Final Milestone. Excess SFEC goes back to your wallet.</p>
       </div>
       <div class="card">
         <h3>Who does what</h3>
-        <p>CET Global prepares the detailed project plan and the completion report. At each milestone it invoices you for your share and the Programme Partner for the grant portion; the Partner checks the deliverables before releasing the grant. Timing of the milestones follows the project plan in your proposal.</p>
+        <p>CET Global prepares the detailed project plan and the completion report. At each milestone it invoices you for your OOP share and the Programme Partner for the grant portion; the Partner checks the deliverables before releasing the grant. Timing of the milestones follows the project plan in your proposal.</p>
       </div>
     </div>
   </section>
@@ -673,7 +673,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     chip.textContent = capTpc.toLocaleString('en-SG', {maximumFractionDigits:2}) + ' · grant cap';
     $('capPill').classList.toggle('hit', c.capped);
     setText('capStatus', c.capped
-      ? 'Applies at ' + fmt(c.tpc) + ': the grant is S$150,000 (' + pct(c.grantPct) + ') and your share is ' + fmt(c.you) + '.'
+      ? 'Applies at ' + fmt(c.tpc) + ': the grant is S$150,000 (' + pct(c.grantPct) + ') and your OOP share is ' + fmt(c.you) + '.'
       : 'Not reached at ' + fmt(c.tpc) + ' (grant ' + fmt(c.grant) + '). For ' + (state.sme ? 'an SME' : 'a Non-SME') + ' the cap is reached at ' + fmt(capTpc) + '.');
     $('sfecBalWrap').hidden = !sfecOn;
     $('legacyNote').hidden = !c.cur;
@@ -683,8 +683,8 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     var story = 'The project costs <strong>' + fmt(c.tpc) + '</strong> before GST. A WDG(JR+) grant covers <strong>' +
       (c.capped ? fmt(c.grant) + '</strong> of this (the maximum grant, ' + pct(c.grantPct) + ')' : pct(c.grantPct) + '</strong> of this') +
       ', paid by the Programme Partner (SBF or SNEF) directly to CET Global. <strong>' + who + '</strong> ' + pays + ' the remaining <strong>' + fmt(c.you) + '</strong>, plus GST on the full project cost.';
-    if (c.enh) story += ' Your SkillsFuture Enterprise Credit covers <strong>' + fmt(c.off) + '</strong> of your share up front, so you pay <strong>' + fmt(c.netCost) + '</strong> in total, including GST.';
-    else if (state.sfec === 'cur-full') story += ' After the project closes, your SkillsFuture Enterprise Credit refunds <strong>' + fmt(c.off) + '</strong> of your share, so your final cost is <strong>' + fmt(c.netCost) + '</strong> including GST.';
+    if (c.enh) story += ' Your SkillsFuture Enterprise Credit covers <strong>' + fmt(c.off) + '</strong> of your OOP share up front, so you pay <strong>' + fmt(c.netCost) + '</strong> in total, including GST.';
+    else if (state.sfec === 'cur-full') story += ' After the project closes, your SkillsFuture Enterprise Credit refunds <strong>' + fmt(c.off) + '</strong> of your OOP share, so your final cost is <strong>' + fmt(c.netCost) + '</strong> including GST.';
     else if (state.sfec === 'cur-m1') story += ' After Milestone 1 is approved, your SkillsFuture Enterprise Credit refunds <strong>' + fmt(c.off) + '</strong> of your first payment, so your final cost is <strong>' + fmt(c.netCost) + '</strong> including GST.';
     else story += ' Including GST, your total cost is <strong>' + fmt(c.payTotal) + '</strong>.';
     if (ccp.total > 0){
@@ -703,7 +703,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
       '<div class="tile you"><div class="k">Your Out-Of-Pocket (OOP) share of Total Project Cost</div><div class="v">' + fmt(c.you) + '</div><div class="s">The remaining ' + pct(c.youPct) + ' of the project cost</div></div>' +
       '<div class="tile gst"><div class="k">GST · paid by you</div><div class="v">' + fmt(c.gst) + '</div><div class="s">9% on the full ' + fmt(c.tpc) + ', billed with your first payment</div></div>';
     if (sfecOn){
-      var base = state.sfec === 'cur-m1' ? 'your first payment' : 'your share';
+      var base = state.sfec === 'cur-m1' ? 'your first payment' : 'your OOP share';
       tiles += '<div class="tile sfec"><div class="k">' + (c.enh ? 'SFEC offset · up front' : 'SFEC refund · legacy') + '</div><div class="v">' + neg(c.off) + '</div><div class="s">' +
         (c.limited ? 'Your remaining balance, less than 90% of ' + base : '90% of ' + base) + (c.enh ? ', deducted before you pay' : ', refunded to your company') + '</div></div>' +
         finalTile(ccp.total > 0 ? 'after SFEC and CCP support' : (c.enh ? 'after the SFEC offset' : 'after the SFEC refund'));
@@ -715,7 +715,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     $('tiles').innerHTML = tiles;
 
     // head
-    var head = '<th>Payment</th><th class="when">When it is due</th><th class="n you">Your share before GST</th>';
+    var head = '<th>Payment</th><th class="when">When it is due</th><th class="n you">Your OOP share before GST</th>';
     if (c.enh) head += '<th class="n sf">SFEC offset</th><th class="n you">You pay before GST</th>';
     head += '<th class="n you">GST 9%</th><th class="n you">You pay</th><th class="pp">Grant paid to CET Global by the Programme Partner</th>';
     $('head').innerHTML = head;
@@ -728,7 +728,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
       html += '<tr>' +
         '<td class="pname" data-label="Payment">' + esc(st.name) + '<small>' + esc(st.sub) + ' · ' + pct(p.pct*100) + ' of your OOP share</small></td>' +
         '<td class="when" data-label="When it is due">' + esc(st.when) + '</td>' +
-        '<td class="n you" data-label="Your share before GST">' + fmt(p.gross) + '</td>';
+        '<td class="n you" data-label="Your OOP share before GST">' + fmt(p.gross) + '</td>';
       if (c.enh){
         html += '<td class="n sf" data-label="SFEC offset">' + (p.off ? neg(p.off) : '—') + '</td>' +
                 '<td class="n you" data-label="You pay before GST">' + fmt(p.net) + '</td>';
@@ -742,7 +742,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
 
     // foot
     var foot = '<tr><th data-label="">Total paid</th><td class="empty" data-label=""></td>' +
-      '<td class="n you" data-label="Your share before GST">' + fmt(tGross) + '</td>';
+      '<td class="n you" data-label="Your OOP share before GST">' + fmt(tGross) + '</td>';
     if (c.enh){ foot += '<td class="n sf" data-label="SFEC offset">' + neg(tOff) + '</td><td class="n you" data-label="You pay before GST">' + fmt(tNet) + '</td>'; }
     foot += '<td class="n you" data-label="GST 9%">' + fmt(tGst) + '</td>' +
       '<td class="n you pay" data-label="You pay">' + fmt(c.payTotal) + '</td>' +
@@ -767,7 +767,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
         '<td class="when" data-label="When it is due">' + (state.sfec==='cur-full'
           ? 'SWDA files the claim once the completion report is approved on the portal, which must be at least a week before 30 November 2026. The refund reaches your company’s bank account in a later quarterly cycle.'
           : 'SWDA files the claim on your first payment once the Milestone 1 documents are on the portal, at least a week before 30 November 2026. The refund reaches your company’s bank account in a later quarterly cycle.') + '</td>' +
-        '<td class="n credit" data-label="Your share before GST">' + neg(c.off) + '</td>' +
+        '<td class="n credit" data-label="Your OOP share before GST">' + neg(c.off) + '</td>' +
         '<td class="n" data-label="GST 9%">—</td>' +
         '<td class="n pay credit" data-label="Refunded to you">' + neg(c.off) + '</td><td class="empty" data-label=""></td></tr>';
     }
