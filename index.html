@@ -299,6 +299,9 @@ td .be-row{display:block;padding:8px 12px;border:1px solid var(--ccp-line);borde
 @media (min-width:721px){ .tiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px} .tile{padding:16px 14px 18px} .tile .k{min-height:5.6em} .tile .v{font-size:1.4rem} .tile.gain .v,.tile.partner .v{font-size:1.5rem} }
 body.sum-fit .tiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 
+.tile .s .incl{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong);color:var(--fg)} .tile .s .incl b{font-weight:600}
+body.sum-fit .tile .s .incl{margin-top:5px;padding-top:5px}
+
 /* Copy area: the dotted frame shows what "Copy as image" and the one-page PDF capture (the logo and title are added on top) */
 .copy-area{position:relative;border:2px dashed var(--line-strong);border-radius:16px;padding:22px 16px 14px;transition:border-color .15s,background .15s}
 .copy-area::before{content:"Copy as image area \00b7  logo and title are added";position:absolute;top:-11px;left:16px;background:var(--bg);padding:0 8px;font-family:var(--font-display);font-weight:600;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
@@ -706,7 +709,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     var tiles = '<div class="tile"><div class="k">Total project cost</div><div class="v">' + fmt(c.tpc) + '</div><div class="s">Before GST</div></div>' +
       '<div class="tile pp"><div class="k">Total Grant · disbursed by Programme Partner</div><div class="v">' + fmt(c.grant) + '</div><div class="s">' + (c.capped ? 'Capped at S$150,000 (' + pct(c.grantPct) + '), paid' : pct(c.grantPct) + ' of the project cost, paid') + ' directly to CET Global</div></div>' +
       '<div class="tile you"><div class="k">Your Out-Of-Pocket (OOP) share of Total Project Cost</div><div class="v">' + fmt(c.you) + '</div><div class="s">The remaining ' + pct(c.youPct) + ' of the project cost</div></div>' +
-      '<div class="tile gst"><div class="k">GST · paid by you</div><div class="v">' + fmt(c.gst) + '</div><div class="s">9% on the full ' + fmt(c.tpc) + ', billed with your first payment</div></div>';
+      '<div class="tile gst"><div class="k">GST · paid by you</div><div class="v">' + fmt(c.gst) + '</div><div class="s">9% on the full ' + fmt(c.tpc) + ', billed with your first payment<span class="incl">Including GST, your total OOP cost is <b>' + fmt(r2(c.you + c.gst)) + '</b></span></div></div>';
     if (sfecOn){
       var base = state.sfec === 'cur-m1' ? 'your first payment' : 'your OOP share';
       tiles += '<div class="tile sfec"><div class="k">' + (c.enh ? 'SFEC offset · up front' : 'SFEC refund · legacy') + '</div><div class="v">' + neg(c.off) + '</div><div class="s">' +
