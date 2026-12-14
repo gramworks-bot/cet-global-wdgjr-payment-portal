@@ -435,8 +435,8 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     <div class="control">
       <span class="label" id="sfecLabel"><span class="st">4</span>SkillsFuture Enterprise Credit <span class="light">(SFEC)</span></span>
       <div class="seg stack sfec" role="group" aria-labelledby="sfecLabel">
-        <button type="button" class="seg-btn" data-sfec="none" aria-pressed="true">No SFEC<small>none, or balance used up</small></button>
-        <button type="button" class="seg-btn" data-sfec="enh" aria-pressed="false">Enhanced SFEC<small>from 1 Dec 2026 · deducted up front</small></button>
+        <button type="button" class="seg-btn" data-sfec="none" aria-pressed="false">No SFEC<small>none, or balance used up</small></button>
+        <button type="button" class="seg-btn" data-sfec="enh" aria-pressed="true">Enhanced SFEC<small>default · deducted from Milestone 1</small></button>
         <div class="seg-div">Legacy · projects approved before 1 Dec 2026</div>
         <button type="button" class="seg-btn legacy" data-sfec="cur-full" aria-pressed="false">Current SFEC · whole project<small>refund · completed before 30 Nov 2026</small></button>
         <button type="button" class="seg-btn legacy" data-sfec="cur-m1" aria-pressed="false">Current SFEC · Milestone 1 only<small>refund · first payment only</small></button>
@@ -628,7 +628,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
   var WHEN_FIN   = 'When the project is complete and the completion report and supporting documents are on the Business Grants Portal.';
   var COND_M1  = 'Released once the Partner has checked and approved the project plan.';
   var COND_FIN = 'Released once the Partner has checked and approved the final deliverables: the completion report, your testimonial, photographs and completed surveys.';
-  var state = { sme:true, tpc:30000, sched:'100', sfec:'none', sfecBal:10000, client:'',
+  var state = { sme:true, tpc:30000, sched:'100', sfec:'enh', sfecBal:10000, client:'',
     ccp: { pnt:{ on:false, n:1, sal:8500, tier:'enh', m:3 }, jrr:{ on:false, n:1, sal:8500, tier:'enh', m:3 }, ant:{ on:false, n:1, sal:8500, rate:0.7, m:3 } } };
   var CCP_NAME = { pnt:'Place-and-Train', jrr:'Job Redesign Reskilling', ant:'Attach-and-Train' };
   function ccpCalc(){
@@ -941,7 +941,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     if (!hashReady) return;
     var p = new URLSearchParams();
     p.set('cost', state.tpc); p.set('sme', state.sme ? '1' : '0'); p.set('sched', state.sched);
-    if (state.sfec !== 'none'){ p.set('sfec', state.sfec); p.set('bal', state.sfecBal); }
+    p.set('sfec', state.sfec); if (state.sfec !== 'none') p.set('bal', state.sfecBal);
     if (state.client) p.set('client', state.client);
     ['pnt','jrr','ant'].forEach(function(k){ var c = state.ccp[k]; if (c.on) p.set(k, [c.n, c.sal, (k==='ant' ? c.rate : c.tier), c.m].join('~')); });
     try { history.replaceState(null, '', '#' + p.toString()); } catch(e){}
@@ -957,7 +957,8 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     if (p.get('cost')) state.tpc = parseMoney(p.get('cost'));
     if (p.get('sme')) state.sme = p.get('sme') !== '0';
     if (SCHED[p.get('sched')]) state.sched = p.get('sched');
-    if (['enh','cur-full','cur-m1'].indexOf(p.get('sfec')) >= 0) state.sfec = p.get('sfec');
+    if (['none','enh','cur-full','cur-m1'].indexOf(p.get('sfec')) >= 0) state.sfec = p.get('sfec');
+    else if (p.get('cost')) state.sfec = 'none';   // links saved before Enhanced SFEC became the default carried no sfec value
     if (p.get('bal')) state.sfecBal = parseMoney(p.get('bal'));
     if (p.get('client')) state.client = p.get('client').slice(0,60);
     ['pnt','jrr','ant'].forEach(function(k){
