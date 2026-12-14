@@ -683,7 +683,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
       L.push('<strong>' + esc(nm) + '</strong>\u2019s effort is a fixed <strong>' + fmt(ps) + '</strong> (' + shareLabel + ' of the project sum) and CET Global\u2019s own effort is <strong>' + fmt(cs) + '</strong>.');
       L.push('Each amount received is split in that proportion, so ' + (state.name.trim() ? esc(nm) : 'the partner') + ' is paid in ' + payN + ', each within ' + state.days + ' days of CET Global receiving the money that triggers it, and reaches its full ' + fmt(ps) + ' with the final grant.');
     } else if (covered){
-      L.push('<strong>' + esc(nm) + '</strong> receives <strong>' + fmt(ps) + '</strong> (' + shareLabel + ' of the project sum) in ' + payN + ', each within ' + state.days + ' days of CET Global receiving the money that triggers it.');
+      L.push('<strong>' + esc(nm) + '</strong> receives <strong>' + fmt(ps) + '</strong> (' + shareLabel + ' of the project sum) in ' + payN + (nPay===1 ? ', within ' : ', each within ') + state.days + ' days of CET Global receiving the money that triggers it.');
       L.push('<span class="staff-only">CET Global keeps <strong>' + fmt(cs) + '</strong>.</span>');
     } else {
       L.push('<strong>' + esc(nm) + '</strong> is due <strong>' + fmt(ps) + '</strong> (' + shareLabel + ' of the project sum).');
