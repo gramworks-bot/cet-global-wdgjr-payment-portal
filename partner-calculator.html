@@ -413,10 +413,11 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
       <span class="grp">The client's payments</span>
       <span class="label" id="schedLabel"><span class="st">2</span>The client pays in</span>
       <div class="seg stack" role="group" aria-labelledby="schedLabel">
-        <button type="button" class="seg-btn" data-sched="30-70" aria-pressed="true">2 payments · 30% / 70%<small>SWDA standard</small></button>
-        <button type="button" class="seg-btn" data-sched="30-40-30" aria-pressed="false">3 payments · 30% / 40% / 30%<small>case by case</small></button>
+        <button type="button" class="seg-btn" data-sched="100" aria-pressed="true">1 payment · in full at Milestone 1<small>CET Global default · in the quotation</small></button>
+        <button type="button" class="seg-btn" data-sched="30-70" aria-pressed="false">2 payments · 30% / 70%<small>on the client's request, after the quotation</small></button>
+        <button type="button" class="seg-btn" data-sched="30-40-30" aria-pressed="false">3 payments · 30% / 40% / 30%<small>on the client's request, after the quotation</small></button>
       </div>
-      <p class="hint" id="schedHint">Whichever schedule the client is on, the Programme Partner pays the grant in two parts: 30% at Milestone 1 and 70% at the Final Milestone.</p>
+      <p class="hint" id="schedHint"></p>
       <span class="label" style="margin-top:16px" id="sfecLabel">The client's SkillsFuture Enterprise Credit <span class="light">(SFEC)</span></span>
       <div class="seg two sfec" role="group" aria-labelledby="sfecLabel">
         <button type="button" class="seg-btn" data-sfec="none" aria-pressed="true">No SFEC<small>or legacy SFEC refund to the client</small></button>
@@ -496,7 +497,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
     <h2 id="h2p"><span class="n">2</span>Compare payout methods <span class="light" style="font-size:.9rem;font-weight:400">(CET Global staff only)</span></h2>
     <p class="story">CET Global's cash position after each payment, for the same project and the same share. A negative number means CET Global has paid the partner more than it has collected so far.</p>
     <div class="table-wrap cmp"><table id="cmpTable"><thead id="cmpHead"></thead><tbody id="cmpRows"></tbody></table></div>
-    <p class="footnote" id="cmpFoot">'Just before the final grant' is CET Global's position while it waits 6–8 weeks for the last grant payment, the payment most at risk of delay or claw-back. The green row is the method recommended for new Agreements.</p>
+    <p class="footnote" id="cmpFoot">'Just before the final grant' is CET Global's position while it waits 6–8 weeks for the grant payment, the payment most at risk of delay or claw-back. The green row is the method recommended for new Agreements.</p>
   </section>
 
   <section class="part" aria-labelledby="h3p">
@@ -523,9 +524,10 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
         <p>Where this is caused by one party, that party bears it. Otherwise each party bears it in proportion to its share, and any amount already paid out on money that is later clawed back is refunded to CET Global within 30 days.</p>
       </div>
       <div class="card sfec">
-        <h3>Enhanced SFEC, from 1 Dec 2026</h3>
-        <p>The client's SkillsFuture Enterprise Credit (up to 90% of its share, up to its balance, usually S$10,000) is <b>deducted from its payments</b>. The Programme Partner then makes <b>no Milestone 1 payment</b>: it pays the whole grant <b>plus the client's SFEC</b> to CET Global in one amount after it accepts the completed project report. Without SFEC, the grant is still paid 30% at Milestone 1 and 70% at the Final Milestone.</p>
-        <p>CET Global still receives the full project sum, so the partner's share does not change, but less of it arrives early and more with the final payment. Where an Agreement ties a slice of the share to Milestone 1, CET Global pays that slice with the client's next payment; confirm the timing in the project addendum.</p>
+        <h3>Grant timing and Enhanced SFEC, from 1 Dec 2026</h3>
+        <p><b>Grant timing, all projects:</b> with effect from 1 Dec 2026 the Programme Partner pays the whole grant in <b>one amount at the final milestone</b>. There is no Milestone 1 grant payment. The client's co-payment is received before then: by default in full at Milestone 1, or in 2 or 3 payments on the client's request.</p>
+        <p><b>Enhanced SFEC:</b> the client's SkillsFuture Enterprise Credit (up to 90% of its share, up to its balance, usually S$10,000) is <b>deducted from its co-payment</b>, and the Programme Partner pays that SFEC amount to CET Global together with the grant at the final milestone.</p>
+        <p>CET Global still receives the full project sum, so the partner's share does not change, but most of it now arrives with the final payment. Where an Agreement ties a slice of the share to Milestone 1, CET Global pays that slice with the client's next payment; confirm the timing in the project addendum.</p>
       </div>
       <div class="card alert">
         <h3>SWDA's SFEC rules, from 1 Dec 2026</h3>
@@ -581,25 +583,27 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
 
   /* ---------- Calculator ---------- */
   var CAP = 150000, GST_RATE = 0.09, SFEC_RATE = 0.9;
+  // From 1 Dec 2026: the client's co-payment is received before the final milestone (CET Global's default: in full at
+  // Milestone 1) and the Programme Partner pays the whole grant, plus any Enhanced SFEC, in one amount at the final milestone.
   var SCHED = {
-    '30-70':    { label:'2 payments · 30% / 70%', steps:[ {who:'client',pct:0.3,key:'c1'}, {who:'pp',pct:0.3,key:'m1'}, {who:'client',pct:0.7,key:'cf'}, {who:'pp',pct:0.7,key:'fin'} ] },
-    '30-40-30': { label:'3 payments · 30% / 40% / 30%', steps:[ {who:'client',pct:0.3,key:'c1'}, {who:'pp',pct:0.3,key:'m1'}, {who:'client',pct:0.4,key:'c2'}, {who:'client',pct:0.3,key:'cf'}, {who:'pp',pct:0.7,key:'fin'} ] }
+    '100':      { label:'1 payment, in full', steps:[ {who:'client',pct:1,key:'c0'}, {who:'pp',pct:1,key:'fin'} ] },
+    '30-70':    { label:'2 payments · 30% / 70%', steps:[ {who:'client',pct:0.3,key:'c1'}, {who:'client',pct:0.7,key:'cf'}, {who:'pp',pct:1,key:'fin'} ] },
+    '30-40-30': { label:'3 payments · 30% / 40% / 30%', steps:[ {who:'client',pct:0.3,key:'c1'}, {who:'client',pct:0.4,key:'c2'}, {who:'client',pct:0.3,key:'cf'}, {who:'pp',pct:1,key:'fin'} ] }
   };
   var WHEN = {
-    c1:  { what:'The client pays its <b>1st payment</b>', sub:'plus the full GST on the project', when:'On acceptance of the Letter of Offer, or at project kick-off' },
-    m1:  { what:'The Programme Partner pays <b>Milestone 1</b>', sub:'30% of the grant', when:'After the Partner has approved the detailed project plan (allow 6–8 weeks)' },
-    c2:  { what:'The client pays its <b>2nd payment</b>', sub:'', when:'At the interim stage set out in the quotation' },
-    cf:  { what:'The client pays its <b>final payment</b>', sub:'', when:'On project completion' },
-    fin: { what:'The Programme Partner pays the <b>Final Milestone</b>', sub:'70% of the grant', when:'After the Partner has approved the completion report and the mandatory documents (allow 6–8 weeks)' }
+    c0:  { what:'The client pays its <b>co-payment in full</b>', sub:'plus the full GST on the project', when:'Milestone 1: on acceptance of the Letter of Offer' },
+    c1:  { what:'The client pays its <b>1st payment</b>', sub:'plus the full GST on the project', when:'Milestone 1: on acceptance of the Letter of Offer' },
+    c2:  { what:'The client pays its <b>2nd payment</b>', sub:'', when:'In the 2nd month after the Letter of Offer is accepted' },
+    cf:  { what:'The client pays its <b>last payment</b>', sub:'', when:'Before the final milestone, ahead of the completion report' },
+    fin: { what:'The Programme Partner pays the <b>whole grant</b>', sub:'100% of the grant, in one amount', when:'Final milestone: after the Partner has approved the completion report and the mandatory documents (allow 6–8 weeks)' }
   };
-  // Enhanced SFEC (from 1 Dec 2026): no Milestone 1 payment; the Programme Partner pays the whole grant plus the client's SFEC in one amount at completion
   var WHEN_ENH = {
-    fin: { what:'The Programme Partner pays the <b>grant and the client’s SFEC</b>', sub:'', when:'After the Partner has approved the completion report and the mandatory documents (allow 6–8 weeks). No Milestone 1 payment with Enhanced SFEC.' }
+    fin: { what:'The Programme Partner pays the <b>grant and the client’s SFEC</b>', sub:'', when:'Final milestone: after the Partner has approved the completion report and the mandatory documents (allow 6–8 weeks)' }
   };
   var METHODS = {
     prorata:    { name:'Share of every amount received', sub:'the partner receives its share % of each amount as it comes in, from the client and from the Programme Partner' },
-    tranche:    { name:'30% / 30% / 40% of the share', sub:'nothing on the client’s 1st payment; 30% at Milestone 1; 30% on the client’s final payment; 40% at the Final Milestone' },
-    slices:     { name:'Set slices of the share', sub:'10 / 20 / 30 / 40 for 2 client payments; 10 / 20 / 20 / 20 / 30 for 3' },
+    tranche:    { name:'30% / 30% / 40% of the share', sub:'written for the earlier structure; with no Milestone 1 grant: nothing on the client’s 1st payment, 60% on its last payment, 40% with the final grant' },
+    slices:     { name:'Set slices of the share', sub:'written for the earlier structure; the slice tied to the former Milestone 1 grant moves to the client’s next payment' },
     retain:     { name:'After CET Global’s share is covered', sub:'CET Global keeps its share out of the first money in; the partner then receives every later receipt in full' },
     fixed:      { name:'Fixed fee for the partner’s effort', sub:'the partner’s quoted effort is fixed, CET Global’s effort is the balance; every receipt is split in that proportion' },
     completion: { name:'On project completion', sub:'paid in full with the Final Milestone grant' },
@@ -607,15 +611,10 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
   };
   // cumulative slices of the partner's share released after each step, by method and schedule (null = not covered by that method)
   var CUM = {
-    tranche: { '30-70':[0,.3,.6,1], '30-40-30':null },
-    slices:  { '30-70':[.1,.3,.6,1], '30-40-30':[.1,.3,.5,.7,1] }
+    tranche: { '100':null, '30-70':[0,.6,1], '30-40-30':null },
+    slices:  { '100':null, '30-70':[.1,.6,1], '30-40-30':[.1,.5,.7,1] }
   };
-  // with Enhanced SFEC there is no Milestone 1 receipt: the slice tied to it is paid with the client's next payment
-  var CUM_ENH = {
-    tranche: { '30-70':[0,.6,1], '30-40-30':null },
-    slices:  { '30-70':[.1,.6,1], '30-40-30':[.1,.5,.7,1] }
-  };
-  var state = { name:'', share:75, custom:70, sum:30000, sme:true, sched:'30-70', method:'prorata', days:30, pgst:false, pview:false, peff:75000, ceff:18000, sfec:'none', sfecBal:10000 };
+  var state = { name:'', share:75, custom:70, sum:30000, sme:true, sched:'100', method:'prorata', days:30, pgst:false, pview:false, peff:75000, ceff:18000, sfec:'none', sfecBal:10000 };
 
   function $(id){ return document.getElementById(id); }
   function r2(n){ return Math.round(n*100)/100; }
@@ -632,7 +631,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
     var grant = Math.min(r2(rate*sum), CAP), client = r2(sum - grant), gst = r2(GST_RATE*sum);
     var off = state.sfec === 'enh' ? Math.min(state.sfecBal, r2(SFEC_RATE*client)) : 0;
     var enh = off > 0.004;
-    var steps = SCHED[state.sched].steps.filter(function(st){ return !(enh && st.key === 'm1'); });
+    var steps = SCHED[state.sched].steps;
     var nClient = steps.filter(function(st){ return st.who === 'client'; }).length, cIdx = 0, offAcc = 0;
     var out = [], acc = 0;
     steps.forEach(function(st, i){
@@ -642,7 +641,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
       if (enh && st.key === 'fin') amt = r2(grant + off);
       if (i === steps.length - 1) amt = r2(sum - acc);
       acc = r2(acc + amt);
-      out.push({ i:i, who:st.who, key:st.key, pct:st.pct, amt:amt, gross:gross, off:o, cum:acc, gst:st.key==='c1' ? gst : 0 });
+      out.push({ i:i, who:st.who, key:st.key, pct:st.pct, amt:amt, gross:gross, off:o, cum:acc, gst:i===0 ? gst : 0 });
     });
     return { grant:grant, client:client, gst:gst, sum:sum, steps:out, enh:enh, off:off, clientNet:r2(client - off), ppTotal: enh ? r2(grant + off) : grant,
              limited: enh && off < r2(SFEC_RATE*client) - 0.004 };
@@ -654,7 +653,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
     else if (method === 'retain'){ rec.steps.forEach(function(s){ out.push(Math.min(Math.max(r2(s.cum - cs),0), ps)); }); }
     else if (method === 'completion'){ rec.steps.forEach(function(s,i){ out.push(i===n-1 ? ps : 0); }); }
     else if (method === 'first'){ rec.steps.forEach(function(){ out.push(ps); }); }
-    else { var c = (rec.enh ? CUM_ENH : CUM)[method][state.sched]; if (!c) return null; c.forEach(function(x){ out.push(r2(ps*x)); }); }
+    else { var c = CUM[method][state.sched]; if (!c) return null; c.forEach(function(x){ out.push(r2(ps*x)); }); }
     return out;
   }
   function payouts(ent){ var out = [], prev = 0; ent.forEach(function(e){ out.push(r2(e - prev)); prev = e; }); return out; }
@@ -675,10 +674,10 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
     L.push('On a <strong>' + fmt(rec.sum) + '</strong> project for ' + who + (rec.enh ? ' using <strong>Enhanced SFEC</strong>' : '') + ', CET Global receives the project sum in <strong>' + rec.steps.length + ' payments</strong>.');
     if (rec.enh){
       L.push('<strong>' + fmt(rec.clientNet) + '</strong> comes from the client (its ' + fmt(rec.client) + ' share less its ' + fmt(rec.off) + ' SFEC offset).');
-      L.push('<strong>' + fmt(rec.ppTotal) + '</strong> comes from the Programme Partner (the ' + fmt(rec.grant) + ' grant plus the client\u2019s SFEC) in one amount after the completion report is approved.');
+      L.push('<strong>' + fmt(rec.ppTotal) + '</strong> comes from the Programme Partner (the ' + fmt(rec.grant) + ' grant plus the client\u2019s SFEC) in one amount at the final milestone.');
     } else {
       L.push('<strong>' + fmt(rec.client) + '</strong> comes from the client.');
-      L.push('<strong>' + fmt(rec.grant) + '</strong> comes from the grant, disbursed by the Programme Partner in two parts (30%, then 70%).');
+      L.push('<strong>' + fmt(rec.grant) + '</strong> comes from the grant, disbursed by the Programme Partner in one amount at the final milestone.');
     }
     if (isFixed()){
       L.push('<strong>' + esc(nm) + '</strong>\u2019s effort is a fixed <strong>' + fmt(ps) + '</strong> (' + shareLabel + ' of the project sum) and CET Global\u2019s own effort is <strong>' + fmt(cs) + '</strong>.');
@@ -697,9 +696,9 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
     $('tiles').innerHTML =
       '<div class="tile"><div class="k">Project sum</div><div class="v">' + fmt(rec.sum) + '</div><div class="s">' + (isFixed() ? 'Before GST: ' + esc(nm) + '’s effort ' + fmt(ps) + ' + CET Global’s effort ' + fmt(cs) + '.' : 'Before GST. The basis for every share.') + '</div></div>' +
       (rec.enh
-        ? '<div class="tile pp"><div class="k">Programme Partner pays</div><div class="v">' + fmt(rec.ppTotal) + '</div><div class="s">The ' + pct((state.sme?70:50)) + ' grant ' + fmt(rec.grant) + ' plus the client’s SFEC ' + fmt(rec.off) + ', in one amount at completion. No Milestone 1 payment.</div></div>' +
+        ? '<div class="tile pp"><div class="k">Programme Partner pays</div><div class="v">' + fmt(rec.ppTotal) + '</div><div class="s">The ' + pct((state.sme?70:50)) + ' grant ' + fmt(rec.grant) + ' plus the client’s SFEC ' + fmt(rec.off) + ', in one amount at the final milestone.</div></div>' +
           '<div class="tile you"><div class="k">Client pays</div><div class="v">' + fmt(rec.clientNet) + '</div><div class="s">Its ' + fmt(rec.client) + ' share less the ' + fmt(rec.off) + ' SFEC offset, paid to CET Global ' + 'in ' + SCHED[state.sched].label.toLowerCase() + '.</div></div>'
-        : '<div class="tile pp"><div class="k">Grant pays (' + pct((state.sme?70:50)) + ')</div><div class="v">' + fmt(rec.grant) + '</div><div class="s">Paid to CET Global by the Programme Partner, 30% then 70%.</div></div>' +
+        : '<div class="tile pp"><div class="k">Grant pays (' + pct((state.sme?70:50)) + ')</div><div class="v">' + fmt(rec.grant) + '</div><div class="s">Paid to CET Global by the Programme Partner in one amount at the final milestone.</div></div>' +
           '<div class="tile you"><div class="k">Client pays</div><div class="v">' + fmt(rec.client) + '</div><div class="s">Its share of the project sum, paid to CET Global ' + 'in ' + SCHED[state.sched].label.toLowerCase() + '.</div></div>') +
       '<div class="tile gst"><div class="k">GST, 1st invoice</div><div class="v">' + fmt(rec.gst) + '</div><div class="s">9% on the project sum, billed to the client. Not shared.</div></div>' +
       '<div class="tile partner"><div class="k">' + esc(nm) + (isFixed() ? '’s effort – fixed (' : ' receives (') + shareLabel + ')</div><div class="v">' + fmt(ps) + '</div><div class="s">' + (covered ? 'In ' + nPay + (nPay===1?' payment':' payments') + ' · ' + METHODS[state.method].name.toLowerCase() : 'Payout timing not covered by this method') + (state.pgst ? ' · plus GST on its invoices' : '') + '</div></div>' +
@@ -732,11 +731,10 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
     $('rows').innerHTML = rows;
     $('foot').innerHTML = '<tr><th data-label="">Total</th><th></th><td class="n" data-label="CET Global receives">' + fmt(rec.sum) + '<br><small style="font-weight:400;color:var(--muted)">+ ' + fmt(rec.gst) + ' GST from the client</small></td><td class="n pt" data-label="' + esc(nm) + ' receives">' + (covered ? fmt(ps) : '—') + (state.pgst && covered ? '<small class="pgl">+ ' + fmt(r2(ps*GST_RATE)) + ' GST on its invoices</small>' : '') + '</td>' + '<td></td><td class="n pt" data-label="Running total">' + (covered ? fmt(ps) : '—') + '</td>' + (pv ? '' : '<td class="n cg staff-only" data-label="CET Global keeps">' + fmt(cs) + '<br><small style="font-weight:400;color:var(--muted)">CET Global keeps</small></td>') + '</tr>';
 
-    $('foot1').textContent = (isFixed() ? nm + '’s amount is fixed at its quoted effort of ' + fmt(ps) + '; CET Global’s effort of ' + fmt(cs) + ' is the balance of the ' + fmt(rec.sum) + ' project sum before GST. Every amount received is split ' + shareLabel + ' / ' + pct(100 - share*100) + ', so ' + nm + ' is paid regularly as the money comes in and CET Global retains its effort fee in the same way. ' : (covered ? nm + '’s share is ' + shareLabel + ' of the project sum before GST, paid out ' + METHODS[state.method].sub + '. ' : '')) + 'Each payout is made within ' + state.days + ' days of CET Global receiving cleared funds, against ' + nm + '’s invoice' + (state.pgst ? ' (plus 9% GST, as ' + nm + ' is GST-registered)' : '') + '. No payout is due on money CET Global has not received. The final payout follows the Programme Partner’s acceptance of the completion report and all mandatory documents.' + (rec.enh ? ' With Enhanced SFEC the client’s ' + fmt(rec.off) + ' SFEC offset is deducted from its payments and the Programme Partner pays the grant and the SFEC to CET Global in one amount at completion; there is no Milestone 1 payment, so a larger part of ' + nm + '’s share arrives with the final payment.' : '');
+    $('foot1').textContent = (isFixed() ? nm + '’s amount is fixed at its quoted effort of ' + fmt(ps) + '; CET Global’s effort of ' + fmt(cs) + ' is the balance of the ' + fmt(rec.sum) + ' project sum before GST. Every amount received is split ' + shareLabel + ' / ' + pct(100 - share*100) + ', so ' + nm + ' is paid regularly as the money comes in and CET Global retains its effort fee in the same way. ' : (covered ? nm + '’s share is ' + shareLabel + ' of the project sum before GST, paid out ' + METHODS[state.method].sub + '. ' : '')) + 'Each payout is made within ' + state.days + ' days of CET Global receiving cleared funds, against ' + nm + '’s invoice' + (state.pgst ? ' (plus 9% GST, as ' + nm + ' is GST-registered)' : '') + '. No payout is due on money CET Global has not received. The final payout follows the Programme Partner’s acceptance of the completion report and all mandatory documents.' + ' From 1 Dec 2026 the Programme Partner pays the whole grant' + (rec.enh ? ', plus the client’s ' + fmt(rec.off) + ' SFEC,' : '') + ' in one amount at the final milestone; there is no Milestone 1 grant payment.';
 
-    $('ppNote').innerHTML = rec.enh
-      ? '<b>Partner to note \u2013 one Programme Partner disbursement.</b> The client has opted for Enhanced SFEC, so the Programme Partner makes <b>one disbursement only</b>, after the Final Milestone deliverables are submitted and approved. There is no Milestone 1 disbursement.'
-      : '<b>Partner to note \u2013 two Programme Partner disbursements.</b> The <b>1st</b> is received after the Milestone 1 deliverables are submitted and approved; the <b>2nd</b> after the Final Milestone deliverables are submitted and approved.' + (state.method === 'prorata' || state.method === 'fixed' ? ' The share of every amount received includes both.' : '') + ' If the client opts for Enhanced SFEC, there is one disbursement only, after the Final Milestone.';
+    var nCl = rec.steps.filter(function(x){ return x.who === 'client'; }).length;
+    $('ppNote').innerHTML = '<b>Partner to note \u2013 one Programme Partner disbursement.</b> With effect from 1 Dec 2026 the Programme Partner makes <b>one disbursement only</b>, at the final milestone after the deliverables are submitted and approved' + (rec.enh ? ', covering the grant and the client\u2019s SFEC' : '') + '. There is no Milestone 1 disbursement. The client\u2019s co-payment is received before then, ' + (nCl === 1 ? 'in full at Milestone 1' : 'in ' + nCl + ' payments') + (rec.enh ? ', after its SFEC offset' : '') + '.' + (state.method === 'prorata' || state.method === 'fixed' ? ' The share of every amount received covers both.' : '');
     var warn = $('warn');
     if (!covered){ warn.hidden = false; warn.className = 'callout'; warn.textContent = 'The “' + METHODS[state.method].name + '” method is not defined in the Agreement for this client payment schedule. Choose another method, or agree the payout timing in the project addendum.'; }
     else if (anyNeg && !pv){ warn.hidden = false; warn.className = 'callout'; warn.textContent = 'At one or more payments the partner receives more than CET Global has just received — CET Global funds the difference until the next receipt. The “share of every amount received” method avoids this.'; }
@@ -744,15 +742,15 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
 
     // method availability note
     var note = $('methodNote'), m = state.method;
-    var unavail = (m==='tranche' && state.sched==='30-40-30');
-    var shifted = rec.enh && !unavail && (m==='tranche' || m==='slices');
+    var unavail = (m==='tranche' || m==='slices') && !CUM[m][state.sched];
+    var shifted = !unavail && (m==='tranche' || m==='slices');
     note.hidden = !(unavail || shifted);
     note.className = 'note' + (shifted ? ' info' : '');
-    if (unavail) note.textContent = 'The 30/30/40 method is written for 2 client payments. It is not defined for 3 client payments.';
-    else if (shifted) note.textContent = 'With Enhanced SFEC the Programme Partner makes no Milestone 1 payment, so the slice of the share tied to Milestone 1 is shown as paid with the client’s next payment' + '. Confirm this timing in the project addendum.';
+    if (unavail) note.textContent = 'This method was written for the earlier milestone structure and is not defined for this client payment schedule. Agree the payout timing in the project addendum.';
+    else if (shifted) note.textContent = 'From 1 Dec 2026 the Programme Partner makes no Milestone 1 payment, so the slice of the share tied to Milestone 1 is shown as paid with the client’s next payment' + '. Confirm this timing in the project addendum.';
     // SFEC controls
-    $('schedHint').textContent = rec.enh ? 'With Enhanced SFEC the Programme Partner pays the whole grant, plus the client’s SFEC, in one amount after it approves the completion report. There is no Milestone 1 payment.' : 'Whichever schedule the client is on, the Programme Partner pays the grant in two parts: 30% at Milestone 1 and 70% at the Final Milestone.';
-    if (state.sfec === 'enh') $('sfecCalc').innerHTML = rec.enh ? 'SFEC offset <b>' + fmt(rec.off) + '</b>' + (rec.limited ? ' (limited by the balance)' : ' (90% of the client’s share)') + ' · client pays <b>' + fmt(rec.clientNet) + '</b> · Programme Partner pays <b>' + fmt(rec.ppTotal) + '</b> at completion' : 'No SFEC balance, so the standard two-milestone structure applies.';
+    $('schedHint').textContent = 'From 1 Dec 2026 the Programme Partner pays the whole grant' + (rec.enh ? ', plus the client’s SFEC,' : '') + ' in one amount at the final milestone. CET Global’s default is the client’s full co-payment at Milestone 1; 2 or 3 payments are arranged on the client’s request.';
+    if (state.sfec === 'enh') $('sfecCalc').innerHTML = rec.enh ? 'SFEC offset <b>' + fmt(rec.off) + '</b>' + (rec.limited ? ' (limited by the balance)' : ' (90% of the client’s share)') + ' · client pays <b>' + fmt(rec.clientNet) + '</b> · Programme Partner pays <b>' + fmt(rec.ppTotal) + '</b> at the final milestone' : 'No SFEC balance, so no offset applies.';
 
     renderCompare(rec, share, ps, cs);
     fitTable();
@@ -763,7 +761,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta,body.sum-fit .callout{font-size:.7
   function renderCompare(rec, share, ps, cs){
     var n = rec.steps.length, order = ['prorata','tranche','slices','retain','completion'];
     if (isFixed()) order[0] = 'fixed';
-    $('cmpFoot').textContent = '‘Just before the final grant’ is CET Global\'s position while it waits 6–8 weeks for the last grant payment, the payment most at risk of delay or claw-back. ' + (isFixed() ? 'The green row is the fixed-fee method selected above: it works exactly like a share of every amount received, with the share set by the two effort amounts.' : 'The green row is the method recommended for new Agreements.');
+    $('cmpFoot').textContent = '‘Just before the final grant’ is CET Global\'s position while it waits 6–8 weeks for the grant payment, the payment most at risk of delay or claw-back. ' + (isFixed() ? 'The green row is the fixed-fee method selected above: it works exactly like a share of every amount received, with the share set by the two effort amounts.' : 'The green row is the method recommended for new Agreements.');
     if (state.share === 10 || state.method === 'first') order.push('first');
     var h = '<tr><th>Method</th>';
     for (var i=0;i<n;i++) h += '<th class="n">After payment ' + (i+1) + '</th>';

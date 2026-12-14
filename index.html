@@ -424,10 +424,11 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
       <div class="cap-pill" id="capPill"><b>Grant cap of S$150,000.</b> The grant is capped at S$150,000 per project. Where 70% (SME) or 50% (Non-SME) of the project cost is more than that, you pay the amount above the cap.<span class="status" id="capStatus"></span></div>
     </div>
     <div class="control">
-      <span class="label" id="schedLabel"><span class="st">3</span>Your payment schedule <span class="light">(as set out in CET Global's quotation)</span></span>
+      <span class="label" id="schedLabel"><span class="st">3</span>Your payment schedule <span class="light">(the quotation starts with 1 payment)</span></span>
       <div class="seg stack" role="group" aria-labelledby="schedLabel">
-        <button type="button" class="seg-btn" data-sched="30-70" aria-pressed="true">2 payments · 30% / 70%<small>SWDA standard</small></button>
-        <button type="button" class="seg-btn" data-sched="30-40-30" aria-pressed="false">3 payments · 30% / 40% / 30%<small>case by case</small></button>
+        <button type="button" class="seg-btn" data-sched="100" aria-pressed="true">1 payment · in full at Milestone 1<small>CET Global default · in the quotation</small></button>
+        <button type="button" class="seg-btn" data-sched="30-70" aria-pressed="false">2 payments · 30% / 70%<small>on the client's request, after the quotation</small></button>
+        <button type="button" class="seg-btn" data-sched="30-40-30" aria-pressed="false">3 payments · 30% / 40% / 30%<small>on the client's request, after the quotation</small></button>
       </div>
       <p class="hint" id="schedHint"></p>
     </div>
@@ -533,26 +534,26 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
       </div>
       <div class="card">
         <h3>How the grant is paid</h3>
-        <p>The grant never passes through your hands. The Programme Partner (SBF or SNEF) pays it directly to CET Global, so you pay only your OOP share, plus GST, and there is no grant claim for you to file. Each grant payment is released only after the Partner has checked and approved the deliverables of that milestone.</p>
+        <p>The grant never passes through your hands. The Programme Partner (SBF or SNEF) pays it directly to CET Global, so you pay only your OOP share, plus GST, and there is no grant claim for you to file. From 1 Dec 2026 the Partner pays the whole grant in one amount at the final milestone, after it has checked and approved the final deliverables.</p>
       </div>
       <div class="card">
-        <h3>How SWDA defines the two milestones</h3>
+        <h3>Who pays at each milestone, from 1 Dec 2026</h3>
         <table class="mini">
-          <tr><th></th><th>Milestone 1 · 30% of project cost</th><th>Final Milestone · 70% of project cost</th></tr>
-          <tr><td>Documentation</td><td>Detailed project plan, submitted after project approval</td><td>Completed project report and supporting documents (testimonial, photographs, surveys)</td></tr>
-          <tr><td>Your OOP share</td><td>SME 30% · Non-SME 50% of Milestone 1</td><td>SME 30% · Non-SME 50% of Final Milestone</td></tr>
-          <tr><td>Grant</td><td>SME 70% · Non-SME 50% of Milestone 1</td><td>SME 70% · Non-SME 50% of Final Milestone</td></tr>
+          <tr><th></th><th>Milestone 1 (and any further client milestones)</th><th>Final milestone</th></tr>
+          <tr><td>Your OOP share</td><td>SME 30% · Non-SME 50% of the project cost, plus 9% GST on the full project cost. Paid in full before the final milestone.</td><td>Nothing</td></tr>
+          <tr><td>Grant</td><td>Nothing</td><td>SME 70% · Non-SME 50% of the project cost, paid by the Programme Partner to CET Global</td></tr>
+          <tr><td>Documentation</td><td>Letter of Offer accepted; detailed project plan</td><td>Completed project report and supporting documents (testimonial, photographs, surveys)</td></tr>
         </table>
       </div>
       <div class="card">
         <h3>Payment schedules CET Global may offer</h3>
-        <p>The standard schedule, and the minimum in CET Global's quotation and invoicing, is <b>2 payments of 30% / 70%</b>, matching SWDA's milestones. Case by case, to suit a project's scope, effort and resourcing, CET Global may agree <b>3 payments of 30% / 40% / 30%</b>, with an interim stage set out in the quotation.</p>
-        <p>This is a private arrangement between you and CET Global. The Programme Partner still pays the grant only at SWDA's milestones.</p>
+        <p>CET Global's quotation sets out <b>1 payment</b>: your full OOP share, plus 9% GST on the project cost, at Milestone 1 when you accept the Letter of Offer.</p>
+        <p>After you have reviewed the quotation, CET Global can on request spread your OOP share over <b>2 payments (30% / 70%)</b> or <b>3 payments (30% / 40% / 30%)</b>. Whichever applies, your whole OOP share is paid before the final milestone, and the Programme Partner pays the grant only at the final milestone.</p>
       </div>
       <div class="card sfec">
         <h3>SkillsFuture Enterprise Credit (SFEC) in brief</h3>
         <p><b>Enhanced SFEC, from 1 Dec 2026:</b> eligible companies receive a fresh S$10,000 credit in an online wallet (complete a short workforce questionnaire to unlock it). It offsets up to 90% of your OOP share: you pay only the amount left after the grant and the SFEC, and the Programme Partner pays the grant plus your SFEC to CET Global once it accepts the completed project report. Credits are applied all-or-nothing up to your balance and expire on 30 Nov 2029.</p>
-        <p><b>Without SFEC:</b> the grant is still paid in two parts, 30% at Milestone 1 and 70% at the Final Milestone.</p>
+        <p><b>At Milestone 1 you pay only what is left</b> of your OOP share after the SFEC offset, plus GST. <b>Without SFEC</b> you pay your full OOP share; either way the grant is paid at the final milestone.</p>
         <p><b>Legacy, current SFEC until 30 Nov 2026:</b> a refund, one claim per project, for projects already under way. 90% of your whole OOP share if the project is completed and approved on the portal at least a week before 30 Nov 2026; otherwise 90% of your first payment only.</p>
       </div>
       <div class="card alert">
@@ -612,18 +613,22 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
   });
 
   var CAP = 150000, GST_RATE = 0.09, SFEC_RATE = 0.9;
+  // From 1 Dec 2026 the Programme Partner pays the whole grant only at the final milestone, and the client's
+  // co-payment is paid before it. CET Global's default is the full co-payment at Milestone 1; 2 or 3 payments on request.
   var SCHED = {
-    '30-70':    { pct:[0.3,0.7],     keys:['m1','fin'] },
-    '30-40-30': { pct:[0.3,0.4,0.3], keys:['m1','int','fin'] }
+    '100':      { pct:[1] },
+    '30-70':    { pct:[0.3,0.7] },
+    '30-40-30': { pct:[0.3,0.4,0.3] }
   };
-  var STAGE = {
-    m1:  { name:'First payment',  sub:'Milestone 1',     when:'When your application is approved on the Business Grants Portal and CET Global has submitted the detailed project plan.' },
-    int: { name:'Second payment', sub:'Interim stage',   when:'At the interim stage agreed in CET Global’s quotation, for example when the mid-project deliverable is complete.' },
-    fin: { name:'Final payment',  sub:'Final Milestone', when:'When the project is complete and the completion report and supporting documents are on the Business Grants Portal.' }
-  };
+  var LEGACY = { pct:[0.3,0.7] };   // projects approved before 1 Dec 2026 (current SFEC refund options only)
+  var ORD = ['First','Second','Third'];
+  var WHEN_FIRST = 'When the Letter of Offer is issued and you have accepted it.';
+  var WHEN_MID   = 'In the 2nd month after you accept the Letter of Offer.';
+  var WHEN_LAST  = 'Before the final milestone, that is, before the project is completed and the completion report is submitted.';
+  var WHEN_FIN   = 'When the project is complete and the completion report and supporting documents are on the Business Grants Portal.';
   var COND_M1  = 'Released once the Partner has checked and approved the project plan.';
   var COND_FIN = 'Released once the Partner has checked and approved the final deliverables: the completion report, your testimonial, photographs and completed surveys.';
-  var state = { sme:true, tpc:30000, sched:'30-70', sfec:'none', sfecBal:10000, client:'',
+  var state = { sme:true, tpc:30000, sched:'100', sfec:'none', sfecBal:10000, client:'',
     ccp: { pnt:{ on:false, n:1, sal:8500, tier:'enh', m:3 }, jrr:{ on:false, n:1, sal:8500, tier:'enh', m:3 }, ant:{ on:false, n:1, sal:8500, rate:0.7, m:3 } } };
   var CCP_NAME = { pnt:'Place-and-Train', jrr:'Job Redesign Reskilling', ant:'Attach-and-Train' };
   function ccpCalc(){
@@ -666,26 +671,33 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     var grant = capped ? CAP : grantRaw;
     var you = r2(tpc - grant);
     var gst = r2(GST_RATE*tpc);
-    var s = SCHED[state.sched];
-    var gross = split(you, s.pct);
     var enh = state.sfec === 'enh', cur = state.sfec === 'cur-full' || state.sfec === 'cur-m1';
+    var s = cur ? LEGACY : SCHED[state.sched];
+    var gross = split(you, s.pct);
     var offBase = state.sfec === 'cur-m1' ? gross[0] : you;
     var off = (enh || cur) ? Math.min(state.sfecBal, r2(SFEC_RATE*offBase)) : 0;
     var offs = enh ? split(off, s.pct) : s.pct.map(function(){ return 0; });
     var m1Pp = r2(0.3*grant), finPp = r2(grant - m1Pp);
-    var pays = [];
-    for (var i=0;i<s.pct.length;i++){
-      var key = s.keys[i];
+    var pays = [], n = s.pct.length;
+    for (var i=0;i<n;i++){
       var net = r2(gross[i] - offs[i]);
       var g = i===0 ? gst : 0;
-      var pp = 0, cond = '';
-      if (key === 'm1'){ pp = enh ? 0 : m1Pp; cond = enh ? 'With Enhanced SFEC, the Partner pays the grant and your SFEC together at completion.' : COND_M1; }
-      else if (key === 'fin'){ pp = enh ? r2(grant + off) : finPp; cond = COND_FIN + (enh ? ' This includes your SFEC offset of ' + fmt(off) + '.' : ''); }
-      else { pp = 0; cond = 'No grant payment at this stage.'; }
-      pays.push({ key:key, pct:s.pct[i], gross:gross[i], off:offs[i], net:net, gst:g, pay:r2(net+g), pp:pp, cond:cond });
+      var o = { pct:s.pct[i], gross:gross[i], off:offs[i], net:net, gst:g, pay:r2(net+g) };
+      if (cur){
+        o.name = i===0 ? 'First payment' : 'Final payment'; o.sub = i===0 ? 'Milestone 1' : 'Final Milestone';
+        o.when = i===0 ? 'When your application is approved on the Business Grants Portal and CET Global has submitted the detailed project plan.' : WHEN_FIN;
+        o.pp = i===0 ? m1Pp : finPp; o.cond = i===0 ? COND_M1 : COND_FIN;
+      } else {
+        o.name = n===1 ? 'Your co-payment' : ORD[i] + ' payment'; o.sub = 'Milestone ' + (i+1);
+        o.when = i===0 ? WHEN_FIRST : (i===n-1 ? WHEN_LAST : WHEN_MID);
+        o.pp = 0; o.cond = 'The grant is paid at the final milestone.';
+      }
+      pays.push(o);
     }
+    if (!cur) pays.push({ ppOnly:true, name:'Final milestone', sub:'Nothing more for you to pay', when:WHEN_FIN, pct:0, gross:0, off:0, net:0, gst:0, pay:0,
+      pp: enh ? r2(grant + off) : grant, cond: COND_FIN + (enh ? ' This includes your SFEC offset of ' + fmt(off) + '.' : '') });
     var payTotal = 0; for (var j=0;j<pays.length;j++) payTotal = r2(payTotal + pays[j].pay);
-    return { rate:rate, tpc:tpc, grant:grant, you:you, gst:gst, capped:capped, pays:pays,
+    return { rate:rate, tpc:tpc, grant:grant, you:you, gst:gst, capped:capped, pays:pays, nClient:n,
              enh:enh, cur:cur, off:off, offBase:offBase, limited: off < r2(SFEC_RATE*offBase) - 0.004,
              payTotal:payTotal, ppTotal: enh ? r2(grant+off) : grant,
              netCost: r2(payTotal - (cur ? off : 0)), netBefore: r2(you - off),
@@ -727,7 +739,10 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
       : 'Not reached at ' + fmt(c.tpc) + ' (grant ' + fmt(c.grant) + '). For ' + (state.sme ? 'an SME' : 'a Non-SME') + ' the cap is reached at ' + fmt(capTpc) + '.');
     $('sfecBalWrap').hidden = !sfecOn;
     $('legacyNote').hidden = !c.cur;
-    setText('schedHint', c.enh ? 'With Enhanced SFEC the Programme Partner pays the whole grant, plus your SFEC, in one amount once it accepts the completed project report.' : 'Whichever schedule applies to you, the Programme Partner pays the grant in two parts: 30% at Milestone 1 and 70% at the Final Milestone.');
+    setText('schedHint', c.cur
+      ? 'Legacy projects keep their earlier schedule: 2 payments of 30% / 70%, with the grant paid 30% at Milestone 1 and 70% at the Final Milestone.'
+      : 'From 1 Dec 2026 the Programme Partner pays the whole grant' + (c.enh ? ', plus your SFEC,' : '') + ' in one amount at the final milestone, and your OOP share is paid before then. CET Global quotes 1 payment at Milestone 1; 2 or 3 payments can be arranged on request after you review the quotation.');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sched]'), function(b){ b.disabled = c.cur; });
 
     // story
     var lines = [];
@@ -735,10 +750,11 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     lines.push((c.capped
         ? 'A WDG(JR+) grant for ' + (state.sme ? 'SME' : 'Non-SME') + ' of <strong>' + fmt(c.grant) + '</strong> (the maximum grant, ' + pct(c.grantPct) + ' of the project cost)'
         : 'A <strong>' + pct(c.grantPct) + '</strong> WDG(JR+) grant for ' + (state.sme ? 'SME' : 'Non-SME') + ' of <strong>' + fmt(c.grant) + '</strong>') +
-      ' is disbursed by the Programme Partner (SBF or SNEF) directly to CET Global.');
+      ' is disbursed by the Programme Partner (SBF or SNEF) directly to CET Global' + (c.cur ? '.' : ' at the final milestone.'));
     lines.push('<strong>' + who + '</strong> ' + pays + ' the remaining <strong>' + fmt(c.you) + '</strong> as Out-Of-Pocket (OOP) share of Total Project Cost.');
     lines.push('Including GST, your total OOP cost is <strong>' + fmt(c.payTotal + (c.enh ? c.off : 0)) + '</strong>.');
-    if (c.enh) lines.push('Your SkillsFuture Enterprise Credit covers <strong>' + fmt(c.off) + '</strong> of your OOP share up front, so you pay <strong>' + fmt(c.netCost) + '</strong> in total, including GST.');
+    if (c.enh) lines.push('Your SkillsFuture Enterprise Credit covers <strong>' + fmt(c.off) + '</strong> of your OOP share up front, so you pay <strong>' + fmt(c.netCost) + '</strong> in total, including GST' + (c.nClient===1 ? ', at Milestone 1.' : ', in ' + c.nClient + ' payments before the final milestone.'));
+    else if (!c.cur) lines.push(c.nClient===1 ? 'You pay this in full at Milestone 1, when you accept the Letter of Offer.' : 'You pay this in ' + c.nClient + ' payments, all before the final milestone.');
     else if (state.sfec === 'cur-full') lines.push('After the project closes, your SkillsFuture Enterprise Credit refunds <strong>' + fmt(c.off) + '</strong> of your OOP share, so your final cost is <strong>' + fmt(c.netCost) + '</strong> including GST.');
     else if (state.sfec === 'cur-m1') lines.push('After Milestone 1 is approved, your SkillsFuture Enterprise Credit refunds <strong>' + fmt(c.off) + '</strong> of your first payment, so your final cost is <strong>' + fmt(c.netCost) + '</strong> including GST.');
     if (ccp.total > 0){
@@ -778,18 +794,18 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     // rows
     var html = '', tGross = 0, tOff = 0, tNet = 0, tGst = 0;
     for (var i=0;i<c.pays.length;i++){
-      var p = c.pays[i], st = STAGE[p.key];
+      var p = c.pays[i], st = p;
       tGross = r2(tGross + p.gross); tOff = r2(tOff + p.off); tNet = r2(tNet + p.net); tGst = r2(tGst + p.gst);
       html += '<tr>' +
-        '<td class="pname" data-label="Payment">' + esc(st.name) + '<small>' + esc(st.sub) + ' · ' + pct(p.pct*100) + ' of your OOP share</small></td>' +
+        '<td class="pname" data-label="Payment">' + esc(st.name) + '<small>' + esc(st.sub) + (p.ppOnly ? '' : ' · ' + pct(p.pct*100) + ' of your OOP share') + '</small></td>' +
         '<td class="when" data-label="When it is due">' + esc(st.when) + '</td>' +
-        '<td class="n you" data-label="Your OOP share before GST">' + fmt(p.gross) + '</td>';
+        '<td class="n you" data-label="Your OOP share before GST">' + (p.ppOnly ? '—' : fmt(p.gross)) + '</td>';
       if (c.enh){
         html += '<td class="n sf" data-label="SFEC offset">' + (p.off ? neg(p.off) : '—') + '</td>' +
-                '<td class="n you" data-label="You pay before GST">' + fmt(p.net) + '</td>';
+                '<td class="n you" data-label="You pay before GST">' + (p.ppOnly ? '—' : fmt(p.net)) + '</td>';
       }
       html += '<td class="n you" data-label="GST 9%">' + (p.gst ? fmt(p.gst) : '—') + '</td>' +
-        '<td class="n you pay" data-label="You pay">' + fmt(p.pay) + '</td>' +
+        '<td class="n you pay" data-label="You pay">' + (p.ppOnly ? '—' : fmt(p.pay)) + '</td>' +
         '<td class="pp" data-label="Grant paid by the Programme Partner"><span class="amt">' + (p.pp ? fmt(p.pp) : '—') + '</span><span class="cond">' + esc(p.cond) + '</span></td>' +
         '</tr>';
     }
