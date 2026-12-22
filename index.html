@@ -177,6 +177,8 @@ tfoot tr:last-child td,tfoot tr:last-child th{border-bottom:0}
 .tile.ccp .modes-table tbody th small{display:block;font-weight:400;color:var(--muted);font-size:.8rem;margin-top:3px;line-height:1.4}
 .tile.ccp .modes-table tr:last-child th,.tile.ccp .modes-table tr:last-child td{border-bottom:0}
 .tile.ccp .elig{font-size:.88rem;line-height:1.5;background:var(--warn-soft);color:var(--fg);border:1px solid var(--warn-line);border-radius:10px;padding:10px 12px;margin:12px 0}
+.tile.ccp .elig.minreq{margin-top:0}
+.fields .calc .minwarn{display:block;margin-top:4px;color:var(--warn-ink);font-weight:600}
 .tile.ccp .cue{font-size:.88rem;color:var(--muted);border-left:3px solid var(--ccp);padding-left:12px}
 .tile.ccp .modes-table{min-width:680px}
 .tile.ccp .modes-table td.act{width:1%;white-space:nowrap;vertical-align:top;padding-top:11px}
@@ -482,7 +484,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
           <table class="modes-table" aria-label="The three CCP modes: activate the ones proposed to the client">
             <thead><tr><th>Activate</th><th>Mode &middot; when to raise it after WDG(JR+)</th><th>Who it is for</th><th>Who receives the support</th><th>Typical use</th></tr></thead>
             <tbody>
-              <tr class="mode-row" id="row-pnt"><td class="act"><button type="button" class="act-btn" data-ccp="pnt" aria-pressed="false">Activate</button><button type="button" class="be-btn" data-be="pnt" title="Conservative case: staff under 40 on S$4,000 a month, 70% support for 3 months. Works out how many are needed to cover the client's cost including GST.">Nett to zero</button></td><th>Place-and-Train<small>Raise when the client must hire into the redesigned roles</small></th><td>Mid-career jobseekers you hire</td><td>Employer (salary support)</td><td>Filling hard-to-hire growth roles by training career switchers on the job</td></tr>
+              <tr class="mode-row" id="row-pnt"><td class="act"><button type="button" class="act-btn" data-ccp="pnt" aria-pressed="false">Activate</button><button type="button" class="be-btn" data-be="pnt" title="Conservative case: staff under 40 on S$3,500 a month (the minimum salary for the CCP for SME Professionals), 70% support for 3 months. Works out how many are needed to cover the client's cost including GST.">Nett to zero</button></td><th>Place-and-Train<small>Raise when the client must hire into the redesigned roles</small></th><td>Mid-career jobseekers you hire</td><td>Employer (salary support)</td><td>Filling hard-to-hire growth roles by training career switchers on the job</td></tr>
               <tr class="mode-inputs" id="inp-pnt" hidden><td colspan="5"><div class="fields">
                 <label>New hires <input type="number" id="pnt-n" min="1" max="99" value="1"></label>
                 <label>Monthly salary <span class="money tiny"><span class="cur">S$</span><input type="text" id="pnt-sal" inputmode="decimal" value="8,500"></span></label>
@@ -491,7 +493,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
                 <span class="calc" id="calc-pnt"></span>
                 <span class="be-note" id="be-pnt" hidden></span>
               </div></td></tr>
-              <tr class="mode-row" id="row-jrr"><td class="act"><button type="button" class="act-btn" data-ccp="jrr" aria-pressed="false">Activate</button><button type="button" class="be-btn" data-be="jrr" title="Conservative case: staff under 40 on S$4,000 a month, 70% support for 3 months. Works out how many are needed to cover the client's cost including GST.">Nett to zero</button></td><th>Job Redesign Reskilling<small>Raise when the redesigned roles are filled by existing staff</small></th><td>Any existing employee moving into a growth role</td><td>Employer (salary support)</td><td>Redeploying staff into redesigned roles instead of retrenching and rehiring</td></tr>
+              <tr class="mode-row" id="row-jrr"><td class="act"><button type="button" class="act-btn" data-ccp="jrr" aria-pressed="false">Activate</button><button type="button" class="be-btn" data-be="jrr" title="Conservative case: staff under 40 on S$3,500 a month (the minimum salary for the CCP for SME Professionals), 70% support for 3 months. Works out how many are needed to cover the client's cost including GST.">Nett to zero</button></td><th>Job Redesign Reskilling<small>Raise when the redesigned roles are filled by existing staff</small></th><td>Any existing employee moving into a growth role</td><td>Employer (salary support)</td><td>Redeploying staff into redesigned roles instead of retrenching and rehiring</td></tr>
               <tr class="mode-inputs" id="inp-jrr" hidden><td colspan="5"><div class="fields">
                 <label>Employees reskilled <input type="number" id="jrr-n" min="1" max="99" value="1"></label>
                 <label>Monthly salary <span class="money tiny"><span class="cur">S$</span><input type="text" id="jrr-sal" inputmode="decimal" value="8,500"></span></label>
@@ -512,6 +514,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
           </table>
         </div>
         <div class="elig"><b>Who qualifies (individual):</b> Singapore Citizen or PR, at least 21 years old, and at least <b>2 years</b> since graduating from their latest qualification or completing NS, whichever is later. Not eligible: <b>fresh graduates</b> (e.g. graduating Nov 2026 &rarr; earliest Nov 2028), immediate ex-staff, shareholders, or relatives of the owners. New hires must be trained for a role substantially different from their previous jobs. For a fresh graduate, consider the <b>Graduate Industry Traineeship (GRIT)</b> instead: 3&ndash;6 months, S$1,800&ndash;2,400 monthly allowance, 70% government-funded, for 2024&ndash;2026 graduates with no prior work experience.</div>
+        <div class="elig minreq"><b>Minimum requirements to apply (CCP for SME Professionals, SBF):</b> your company is an SME undergoing the Enterprise Workforce Transformation Package (EWTP), and each employee put forward, whether a new hire or existing staff, earns a monthly salary of <b>at least S$3,500</b>. Existing staff must have been with the company for <b>at least 1 year</b> and must not be related to the owners registered with ACRA. Support is for <b>3 months</b>, up to S$22,500 per employee: 70% of salary (capped at S$5,000 a month) if aged under 40, or 90% (capped at S$7,500 a month) if aged 40 and above or long-term unemployed. Other CCPs set their own minimum salary.</div>
         <p class="cue">Each CCP has its own Programme Partner, eligible roles and end date, so check the listing before proposing. The figures are the maximum salary support or allowance at the chosen tier; the actual amount follows the CCP's approval and the employee's salary.</p>
         <div class="example"><b>Example (SBF client deck):</b> one existing employee reskilled under the CCP for SME Professionals after a job redesign, at the maximum rate of S$7,500 a month for 3 months, brings S$22,500 of salary support. Course fees for structured CCP training attract a separate 70% subsidy.</div>
         <div class="links">
@@ -631,6 +634,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
   var state = { sme:true, tpc:30000, sched:'100', sfec:'enh', sfecBal:10000, client:'',
     ccp: { pnt:{ on:false, n:1, sal:8500, tier:'enh', m:3 }, jrr:{ on:false, n:1, sal:8500, tier:'enh', m:3 }, ant:{ on:false, n:1, sal:8500, rate:0.7, m:3 } } };
   var CCP_NAME = { pnt:'Place-and-Train', jrr:'Job Redesign Reskilling', ant:'Attach-and-Train' };
+  var CCP_MIN_SAL = 3500; // minimum monthly salary to apply for the CCP for SME Professionals (SBF)
   function ccpCalc(){
     var out = { total:0, modes:[] };
     ['pnt','jrr','ant'].forEach(function(k){
@@ -823,7 +827,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     var onModes = ccp.modes.filter(function(m){ return m.on; });
     function beText(k){
       var c2 = state.ccp[k], md = ccp.modes.filter(function(x){ return x.key === k; })[0];
-      return '<b>Nett-to-zero, conservative case.</b> ' + (state.client ? esc(state.client) + '\u2019s' : 'Your') + ' cost is ' + fmt(c.netCost) + ' including GST' + (sfecOn ? ' after SFEC' : '') + '. Each employee under 40 on ' + fmt(c2.sal) + ' a month brings ' + fmt(md.per) + ' \u00d7 ' + c2.m + ' months = ' + fmt(r2(md.per*c2.m)) + ' of salary support, so <b>' + c2.n + ' employee' + (c2.n===1?'':'s') + '</b> ' + (c2.n===1?'covers':'cover') + ' it' + (md.amt - c.netCost > 0.004 ? ', with ' + fmt(r2(md.amt - c.netCost)) + ' to spare.' : '.') + ' Subject to CCP approval and each employee\u2019s eligibility.';
+      return '<b>Nett-to-zero, conservative case.</b> ' + (state.client ? esc(state.client) + '\u2019s' : 'Your') + ' cost is ' + fmt(c.netCost) + ' including GST' + (sfecOn ? ' after SFEC' : '') + '. Each employee under 40 on ' + fmt(c2.sal) + ' a month, the minimum salary for the CCP for SME Professionals, brings ' + fmt(md.per) + ' \u00d7 ' + c2.m + ' months = ' + fmt(r2(md.per*c2.m)) + ' of salary support, so <b>' + c2.n + ' employee' + (c2.n===1?'':'s') + '</b> ' + (c2.n===1?'covers':'cover') + ' it' + (md.amt - c.netCost > 0.004 ? ', with ' + fmt(r2(md.amt - c.netCost)) + ' to spare.' : '.') + ' Subject to CCP approval and each employee\u2019s eligibility.';
     }
     var beKey = ['pnt','jrr'].filter(function(k){ return state.ccp[k].on && state.ccp[k].be; })[0];
     foot += '<tr class="ccprow"><th data-label="">CCP salary support<small>If activated &middot; paid over the training period</small></th>' +
@@ -859,7 +863,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
       row.classList.toggle('on', m.on); inp.hidden = !m.on;
       btn.setAttribute('aria-pressed', m.on ? 'true' : 'false'); btn.textContent = m.on ? 'Activated' : 'Activate';
       setText('calc-' + m.key, '');
-      $('calc-' + m.key).innerHTML = fmt(m.per) + ' a month (' + m.basis + ') \u00d7 ' + m.m + ' month' + (m.m===1?'':'s') + ' \u00d7 ' + m.n + ' = <b>' + fmt(m.amt) + '</b>' + (m.key==='ant' ? ' funded allowance; the host employer co-funds at least 10% of the prevailing salary.' : ' salary support.');
+      $('calc-' + m.key).innerHTML = fmt(m.per) + ' a month (' + m.basis + ') \u00d7 ' + m.m + ' month' + (m.m===1?'':'s') + ' \u00d7 ' + m.n + ' = <b>' + fmt(m.amt) + '</b>' + (m.key==='ant' ? ' funded allowance; the host employer co-funds at least 10% of the prevailing salary.' : ' salary support.') + (m.key!=='ant' && state.ccp[m.key].sal < CCP_MIN_SAL ? ' <span class="minwarn">Below the S$3,500 minimum monthly salary for the CCP for SME Professionals, so this employee would not qualify under that CCP.</span>' : '');
     });
     ['pnt','jrr'].forEach(function(k){
       var el = $('be-' + k), c2 = state.ccp[k], md = ccp.modes.filter(function(x){ return x.key === k; })[0];
@@ -913,7 +917,7 @@ body.sum-fit .footnote,body.sum-fit .sum-meta{font-size:.74rem;margin-top:8px}
     b.addEventListener('click', function(){
       var k = b.getAttribute('data-be'), c = calc();
       ['pnt','jrr','ant'].forEach(function(x){ state.ccp[x].on = false; state.ccp[x].be = false; });
-      var m = state.ccp[k]; m.on = true; m.be = true; m.tier = 'std'; m.sal = 4000; m.m = 3;
+      var m = state.ccp[k]; m.on = true; m.be = true; m.tier = 'std'; m.sal = CCP_MIN_SAL; m.m = 3;
       var each = Math.min(r2(0.7*m.sal), 5000) * m.m;
       m.n = Math.min(Math.max(Math.ceil((c.netCost - 0.004) / each), 1), 99);
       syncControls(); render();
